@@ -2,8 +2,7 @@
 name=FuzzyAttributesV2
 description=FR: FuzzyAttributes V2 étend le plugin original en intégrant trois nouveaux modules pour les données raster et catégorielles. Il permet de convertir des attributs numériques, textuels ou des rasters en valeurs floues (degrés d’appartenance entre 0 et 1) selon plusieurs fonctions d’appartenance : linéaire croissante/décroissante, triangulaire, trapézoïdale, sigmoïde (S et Z) et gaussienne. Les nouveaux modules comprennent : Fuzzy Aggregation (agrégation floue d’attributs flous), FuzzyRaster (transformation floue directe de rasters), Raster Aggregation (agrégation floue de rasters) et Classes → Fuzzy (reclassement de rasters catégoriels en valeurs floues). L’interface graphique facilite la configuration, affiche des exemples visuels et propose une aide intégrée multilingue (FR, EN, ES, PT). EN: FuzzyAttributes V2 extends the original plugin with three new modules for raster and categorical data. It converts numeric, textual, or raster attributes into fuzzy membership values (degrees between 0 and 1) using several membership functions: increasing/decreasing linear, triangular, trapezoidal, sigmoid (S and Z), and Gaussian. The new modules include: Fuzzy Aggregation (fuzzy aggregation of attributes), FuzzyRaster (fuzzy transformation of rasters), Raster Aggregation (fuzzy combination of rasters), and Classes → Fuzzy (reclassification of categorical rasters into fuzzy values). The interface provides easy configuration, visual examples, and multilingual help (FR, EN, ES, PT).
 version=2.0.0
-qgisMinimumVersion=3.28
-qgisMaximumVersion=3.99
+qgisMinimumVersion=4.0
 requires_qt=5,6
 supportsQt6=True
 author=Atilio FRANCOIS
@@ -21,6 +20,7 @@ translate=true
 experimental=False
 
 changelog=
+    [2.0.1] - 2026-03-10
     [2.0.0] - 2025-10-05
     - Nouvelle architecture modulaire avec quatre modules : Fuzzy Aggregation, FuzzyRaster, Raster Aggregation, Classes → Fuzzy
     - Compatibilité complète Qt5 / Qt6 / PyQt6
