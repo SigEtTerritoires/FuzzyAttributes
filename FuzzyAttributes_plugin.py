@@ -7,12 +7,13 @@ from qgis.core import (
 
 
 from qgis.PyQt.QtCore import QTranslator, QCoreApplication, QLocale
-from qgis.PyQt.QtWidgets import QDialog, QMessageBox, QToolTip
+from qgis.PyQt.QtWidgets import QDialog, QMessageBox, QToolTip, QLabel
 from qgis.PyQt.QtWidgets import QVBoxLayout, QTableWidget, QTableWidgetItem
 from qgis.PyQt.QtWidgets import QAction, QDialog
 from qgis.PyQt.QtGui import QIcon
 from .fuzzyattributes_dialog import FuzzyAttributesDialog
 from .fuzzyaggregate_dialog import FuzzyAggregateDialog
+from .fuzzy_lab_dialog import FuzzyLabDialog
 from .fuzzyraster_dialog import FuzzyRasterDialog
 from qgis.PyQt.QtWidgets import QDialog
 from qgis.core import QgsRasterLayer, QgsRasterBandStats
@@ -125,6 +126,7 @@ class FuzzyAttributes:
         self.action = None
         self.fuzzy_attributes_dialog = None
         self.fuzzy_aggregate_dialog = None
+        self.fuzzy_lab_dialog = None
     @staticmethod
     def tr(message):
         return QCoreApplication.translate("FuzzyAttributes", message)
@@ -169,6 +171,16 @@ class FuzzyAttributes:
         self.classe_action = QAction(icon, self.tr("Classes → Flou"), self.iface.mainWindow())
         self.classe_action.triggered.connect(self.run_fuzzy_classe)
         self.iface.addPluginToMenu(menu_name, self.classe_action)
+
+        # --- Ajout d’un séparateur ---
+        self.sep_action2 = QAction(self.iface.mainWindow())
+        self.sep_action2.setSeparator(True)
+        self.iface.addPluginToMenu(menu_name, self.sep_action2)
+        
+        # Laboratoire des agrégateurs (première étape : test d'ouverture)
+        self.lab_action = QAction(icon, self.tr("Laboratoire des agrégateurs"), self.iface.mainWindow())
+        self.lab_action.triggered.connect(self.run_fuzzy_lab)
+        self.iface.addPluginToMenu(menu_name, self.lab_action)
 
     def run_fuzzy_raster(self):
         if not hasattr(self, 'fuzzy_raster_dialog') or self.fuzzy_raster_dialog is None:
@@ -229,6 +241,21 @@ class FuzzyAttributes:
             self.iface.removePluginMenu(menu_name, self.raster_aggregate_action)
         if hasattr(self, 'classe_action'):   # ➕ suppression de l'action Classes→Flou
             self.iface.removePluginMenu(menu_name, self.classe_action)
+        if hasattr(self, 'lab_action'):
+            self.iface.removePluginMenu(menu_name, self.lab_action)
+    def run_fuzzy_lab(self):
+        """Ouvre le laboratoire indépendant des fonctions d'agrégation."""
+        if self.fuzzy_lab_dialog is None:
+            self.fuzzy_lab_dialog = FuzzyLabDialog(self.iface.mainWindow())
+            self.fuzzy_lab_dialog.finished.connect(self.clear_fuzzy_lab_dialog)
+
+        self.fuzzy_lab_dialog.show()
+        self.fuzzy_lab_dialog.raise_()
+        self.fuzzy_lab_dialog.activateWindow()
+
+    def clear_fuzzy_lab_dialog(self):
+        self.fuzzy_lab_dialog = None
+
     def run(self):
         if self.fuzzy_attributes_dialog is None:
             self.fuzzy_attributes_dialog = FuzzyAttributesDialog()

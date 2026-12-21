@@ -44,6 +44,7 @@ FORM_CLASS, _ = uic.loadUiType(
 )
 
 from .aggregation_function_dialog_ui import Ui_AggregationFunctionDialog
+from .fuzzy_new_functions import NEW_SYMMETRIC_FUNCTIONS
 
 
 def fuzzy_442(x, y):
@@ -402,6 +403,7 @@ def fuzzy_211(x, y):
             else:
                 Val = y2
     return Val
+
 def fuzzy_210(x, y):
     if x == 0 or y == 0:
         Sigma = 0.5
@@ -707,17 +709,17 @@ class FuzzyAggregateDialog(QDialog, FORM_CLASS):
         if hasattr(self, "aggregation_function_code") and self.aggregation_function_code:
             dlg.set_selected_values(self.aggregation_function_code)
 
-            # ➕ Optionnel : cocher la case "symétrie" si code symétrique
-            if self.aggregation_function_code[0] == self.aggregation_function_code[3]:
-                dlg.checkSymmetry.setChecked(True)
-                dlg.group4.show()
-                dlg.line.show()
-                dlg.label_symmetry_test.show()
+            # Le code à cinq chiffres détermine lui-même la symétrie.
+            # L'état de la case à cocher n'est pas stocké.
+            code = self.aggregation_function_code
+            if len(code) == 5:
+                is_symmetric = (code[0] == code[3] and code[2] == code[4])
+            elif len(code) == 4:  # compatibilité avec les anciens codes
+                is_symmetric = (code[0] == code[3])
             else:
-                dlg.checkSymmetry.setChecked(False)
-                dlg.group4.hide()
-                dlg.line.hide()
-                dlg.label_symmetry_test.hide()
+                is_symmetric = False
+            dlg.checkSymmetry.setChecked(not is_symmetric)
+            dlg.toggle_symmetry_section(dlg.checkSymmetry.checkState())
 
         # ➕ Lancement du dialogue
         if dlg.exec():
@@ -930,23 +932,83 @@ class FuzzyAggregateDialog(QDialog, FORM_CLASS):
         
         
         
-        # Traitement
+        # Traitement : les codes à cinq chiffres déterminent la symétrie
+        # par comparaison des deux paires de points inversés.
         code3 = function_code[:3]
         code4 = function_code
 
+        if len(function_code) == 5:
+            is_symmetric = (
+                function_code[0] == function_code[3]
+                and function_code[2] == function_code[4]
+            )
+        elif len(function_code) == 4:
+            # Ancien format : règle historique conservée.
+            is_symmetric = function_code[0] == function_code[3]
+        else:
+            is_symmetric = len(function_code) == 3
+
         # Choix de la fonction d’agrégation
-        if code4[0] == code4[3]:  # Symétrique
-            if code3 in agg_functions:
+        if is_symmetric:
+            # Les fonctions améliorées ne remplacent jamais les fonctions historiques.
+            # Elles sont sélectionnées uniquement lorsque l'utilisateur choisit le
+            # mode « Triangulation / fonctions améliorées ».
+            # Les six fonctions qui posent problème utilisent leurs surfaces
+            # améliorées pré-calculées. Les 44 autres utilisent la triangulation.
+            # Le dictionnaire historique agg_functions reste strictement inchangé.
+            agg_functions_new = dict(NEW_SYMMETRIC_FUNCTIONS)
+
+            if self.radioHistorical.isChecked():
                 func = agg_functions[code3]
                 fuzzy_params = None
                 function_id = f"fuzzy_{code3}"
+
+            elif code3 in agg_functions_new:
+                func = agg_functions_new[code3]
+                fuzzy_params = {
+                    "type": "fonction améliorée monotone et symétrique",
+                    "code": code3,
+                    "fonction": f"fuzzy_{code3}_new",
+                    "ancres": {
+                        "030": [1.0, 0.25, 1.0],
+                        "100": [0.75, 1.0, 1.0],
+                        "200": [0.50, 1.0, 1.0],
+                        "210": [0.50, 0.75, 1.0],
+                        "300": [0.25, 1.0, 1.0],
+                        "310": [0.25, 0.75, 1.0],
+                    }.get(code3),
+                }
+                function_id = f"fuzzy_{code3}_new"
+
             else:
-                func, fuzzy_params = generate_fuzzy_function(code3)
-                function_id = f"generated_fuzzy_{code3}"
-                
-        else:  # Asymétrique
-            func, fuzzy_params = generate_asymmetric_function(code4)
-            function_id = f"asymmetric_{code4}"
+                # Pour les 44 autres fonctions, conserver la triangulation
+                # Delaunay existante, qui a été jugée compatible.
+                reference_func = agg_functions[code3]
+                func, fuzzy_params = generate_triangular_from_code(
+                    code3, symmetric=True, base_function=reference_func
+                )
+                function_id = f"triangular_symmetric_{code3}"
+
+        else:  # Fonction asymétrique
+            if len(function_code) == 5:
+                # Nouveau générateur à cinq contraintes indépendantes.
+                try:
+                    func, fuzzy_params = generate_asymmetric_function(
+                        function_code
+                    )
+                    function_id = f"asymmetric_{function_code}"
+
+                except ValueError as e:
+                    QMessageBox.warning(
+                        self,
+                        self.tr("Fonction non autorisée"),
+                        self.tr(str(e))
+                    )
+                    return
+            else:
+                # Compatibilité avec les anciens codes asymétriques à 4 chiffres.
+                func, fuzzy_params = generate_asymmetric_function(code4)
+                function_id = f"asymmetric_legacy_{code4}"
 
         if func is None:
             QMessageBox.warning(self, self.tr("Erreur"), self.tr("La fonction d’agrégation n’a pas pu être générée."))
@@ -997,22 +1059,54 @@ class FuzzyAggregateDialog(QDialog, FORM_CLASS):
                 gpkg_layer_path = f"{gpkg_path}|layername={output_name}"
                 real_layer = QgsVectorLayer(gpkg_layer_path, output_name, "ogr")
                 # Debug : vérifier les champs disponibles
-                all_fields = [f.name() for f in real_layer.fields()]
+
+                # Vérifier la validité de la couche résultante
+                if not real_layer.isValid():
+                    raise ValueError(
+                        f"Impossible de charger la couche résultante : {gpkg_layer_path}"
+                    )
+
+                # Récupérer les champs disponibles
+                fields = real_layer.fields()
+
+                all_fields = fields.names()
                 print("Champs dans la couche résultante :", all_fields)
 
-                # Trouver les vrais noms de champs résultants
-                field1_out = next((f for f in all_fields if field1 in f), None)
-                field2_out = next((f for f in all_fields if field2 in f), None)
+                # Recherche exacte des champs
+                field1_index = fields.indexFromName(field1)
+                field2_index = fields.indexFromName(field2)
 
-                if not field1_out or not field2_out:
-                    QMessageBox.warning(self, "Erreur", "Champs introuvables dans la couche résultante.")
-                    return
+                if field1_index == -1:
+                    raise ValueError(
+                        f"Champ A introuvable dans la couche résultante : {field1}"
+                    )
+
+                if field2_index == -1:
+                    raise ValueError(
+                        f"Champ B introuvable dans la couche résultante : {field2}"
+                    )
+
+                # Récupérer les noms exacts
+                field1_out = fields.at(field1_index).name()
+                field2_out = fields.at(field2_index).name()
+
+                print("Champ A sélectionné :", field1_out)
+                print("Champ B sélectionné :", field2_out)
+
                 # Ajouter champ d’agrégation
                 if agg_field_name not in all_fields:
                     real_layer.dataProvider().addAttributes([QgsField(agg_field_name, QVariant.Double)])
                     real_layer.updateFields()
                 # Choix fonction d'agrégation floue
-                
+                QgsMessageLog.logMessage(
+                    f"Ajout initial : {agg_field_name}",
+                    "FuzzyAggregation"
+                )
+
+                QgsMessageLog.logMessage(
+                    f"Résultat : {agg_field_name in real_layer.fields().names()}",
+                    "FuzzyAggregation"
+                )                
                 real_layer.startEditing()
                 # Initialiser les valeurs manquantes du champ à 0
                 idx = real_layer.fields().indexFromName(agg_field_name)
@@ -1188,20 +1282,41 @@ class FuzzyAggregateDialog(QDialog, FORM_CLASS):
         
 
         # --- Nom du champ sécurisé pour PostgreSQL ---
-        safe_name = re.sub(r'\W+', '_', agg_field_name.lower())  # minuscules et _ seulement
-        safe_name = safe_name[:63]  # PostgreSQL limite les noms à 63 caractères
+        # --- Nom du champ sécurisé ---
+        safe_name = re.sub(
+            r'\W+', '_', agg_field_name.lower()
+        )
+        safe_name = safe_name[:63]
 
-        # --- Vérifier si le champ existe déjà ---
-        all_fields = [f.name() for f in real_layer.fields()]
-        if safe_name not in all_fields:
-            new_field = QgsField(safe_name, QVariant.Double)
-            res = real_layer.dataProvider().addAttributes([new_field])
+        # --- Recherche insensible à la casse ---
+        existing_name = next(
+            (
+                f.name()
+                for f in real_layer.fields()
+                if f.name().casefold() == safe_name.casefold()
+            ),
+            None
+        )
+
+        if existing_name is None:
+            new_field = QgsField(
+                safe_name, QVariant.Double
+            )
+
+            res = real_layer.dataProvider().addAttributes(
+                [new_field]
+            )
+
+            if not res:
+                raise Exception(
+                    f"Erreur lors de l'ajout du champ '{safe_name}'"
+                )
+
             real_layer.updateFields()
-            if res != [True]:
-                raise Exception(f"Erreur PostGIS lors de l'ajout du champ '{safe_name}'")
-        else:
-            QgsMessageLog.logMessage(f"Le champ '{safe_name}' existe déjà.", "FuzzyAggregation", Qgis.MessageLevel.Info)
+            existing_name = safe_name
 
+        # Conserver le nom réellement présent dans le GeoPackage
+        safe_name = existing_name
         # --- Récupérer l'index du champ pour l’agrégation ---
         idx = real_layer.fields().indexFromName(safe_name)
         if idx == -1:
@@ -1798,82 +1913,302 @@ class FuzzyAggregateDialog(QDialog, FORM_CLASS):
         mapping = {"0": 1.0, "1": 0.75, "2": 0.5, "3": 0.25, "4": 0.0}
         return mapping.get(d, None)
 
-    def _extract_Rs(self,code):
+    def _extract_Rs(self, code):
         """
-        Retourne (R1, R2, R3) selon la logique demandée ou (None, None, None)
-        si le code ne doit pas être vérifié (ex: 4 chiffres asymétrique) ou invalide.
-        - 3 chiffres (symétrique) : R1=code[0], R2=code[1], R3=code[2]
-        - 4 chiffres :
-            * asymétrique (code[0] != code[3]) → None (on ne vérifie pas)
-            * symétrique (code[0] == code[3]) :
-                R1=code[3] (A=0,B=1), R2=code[1] (0.5,0.5), R3=code[2] (0.5,1)
+        Extrait les trois critères des codes symétriques.
+        Les codes asymétriques (4 chiffres historiques ou 5 chiffres nouveaux)
+        ne sont pas soumis aux règles de cohérence propres au catalogue symétrique.
         """
         if not code:
             return (None, None, None)
 
-        code = code.strip()
+        code = str(code).strip()
         if len(code) == 3:
-            R1 = self._decode_digit(code[0])
-            R2 = self._decode_digit(code[1])
-            R3 = self._decode_digit(code[2])
-            if None in (R1, R2, R3):
-                return (None, None, None)
-            return (R1, R2, R3)
+            symmetric_code = code
+        elif len(code) == 4 and code[0] == code[3]:
+            symmetric_code = code[:3]
+        elif (len(code) == 5 and code[0] == code[3]
+              and code[2] == code[4]):
+            symmetric_code = code[:3]
+        else:
+            return (None, None, None)
 
-        if len(code) == 4:
-            # asymétrique → on NE vérifie PAS
-            if code[0] != code[3]:
-                return (None, None, None)
-            # symétrique → mêmes règles que 3 chiffres,
-            # mais R1 doit venir du scénario (A=0,B=1) = 4e chiffre
-            R1 = self._decode_digit(code[3])
-            R2 = self._decode_digit(code[1])
-            R3 = self._decode_digit(code[2])
-            if None in (R1, R2, R3):
-                return (None, None, None)
-            return (R1, R2, R3)
+        values = [self._decode_digit(digit) for digit in symmetric_code]
+        if any(value is None for value in values):
+            return (None, None, None)
+        return tuple(values)
 
-        # autres longueurs : on ne vérifie pas
-        return (None, None, None)
-
-    def is_aggregation_code_consistent(self,code):
+    def is_aggregation_code_consistent(self, code):
         """
-        Renvoie True si le code est « cohérent » au sens des règles demandées,
-        False si une règle est violée, et True si le code ne doit pas être vérifié
-        (4 chiffres asymétrique) ou malformé (on ne bloque pas).
-        Règles :
-          1) R3 >= max(R1, R2)
-          2) R3 >= 0.5
+        Vérifie les règles historiques de cohérence des codes symétriques.
+        Les codes asymétriques valides ne sont pas bloqués par ces règles.
         """
+        if not isinstance(code, str) or not code.isdigit():
+            return False
+
+        valid_lengths = (3, 4, 5)
+        if len(code) not in valid_lengths:
+            return False
+
+        if any(digit not in "01234" for digit in code):
+            return False
+
         R1, R2, R3 = self._extract_Rs(code)
-        # Pas de vérification (asym 4 chiffres, longueur inattendue, digits invalides)
         if R1 is None:
             return True
-        if R3 < max(R1, R2):
-            return False
-        if R3 < 0.5:
-            return False
-        return True
 
-    def explain_inconsistency(self,code):
-        """
-        Renvoie une chaîne expliquant quelle règle est violée,
-        ou '' si tout est cohérent / non vérifiable.
-        """
+        return R3 >= max(R1, R2) and R3 >= 0.5
+
+    def explain_inconsistency(self, code):
+        """Explique les règles de cohérence violées par un code symétrique."""
         R1, R2, R3 = self._extract_Rs(code)
         if R1 is None:
-            return ""  # pas de vérification => pas de message
-        msgs = []
-        if R3 < max(R1, R2):
-            msgs.append(self.tr(
-                "Règle 1 violée : R3 (A=0,5 ; B=1) doit être >= max(R1, R2).")
-            )
-        if R3 < 0.5:
-            msgs.append(self.tr(
-                "Règle 2 violée : R3 (A=0,5 ; B=1) doit être >= 0,5.")
-            )
-        return "\n".join(msgs)
+            return ""
 
+        messages = []
+        if R3 < max(R1, R2):
+            messages.append(self.tr(
+                "Règle 1 violée : R3 (A=0,5 ; B=1) doit être >= max(R1, R2)."
+            ))
+        if R3 < 0.5:
+            messages.append(self.tr(
+                "Règle 2 violée : R3 (A=0,5 ; B=1) doit être >= 0,5."
+            ))
+        return "\\n".join(messages)
+
+
+
+# ---------------------------------------------------------------------------
+# Interpolation IDW (Inverse Distance Weighting), conservée comme outil
+# expérimental / utilitaire. Elle n'est plus activée par des indicateurs globaux
+# dans run_aggregation() : le choix utilisateur pilote désormais le mode.
+# ---------------------------------------------------------------------------
+
+IDW_POWER = 2.0
+
+
+def _delaunay_bowyer_watson(points):
+    """Construit une triangulation de Delaunay 2D (Bowyer-Watson, pur Python)."""
+    pts = list(points)
+    if len(pts) < 3 or len(set(pts)) != len(pts):
+        raise ValueError("La triangulation exige au moins trois points distincts.")
+
+    min_x = min(p[0] for p in pts)
+    max_x = max(p[0] for p in pts)
+    min_y = min(p[1] for p in pts)
+    max_y = max(p[1] for p in pts)
+    span = max(max_x - min_x, max_y - min_y)
+    if span <= 0:
+        raise ValueError("Les points sont dégénérés.")
+    cx, cy = (min_x + max_x) / 2.0, (min_y + max_y) / 2.0
+
+    all_points = pts + [
+        (cx - 20.0 * span, cy - 10.0 * span),
+        (cx, cy + 20.0 * span),
+        (cx + 20.0 * span, cy - 10.0 * span),
+    ]
+    n = len(pts)
+
+    def orient(a, b, c):
+        return ((b[0] - a[0]) * (c[1] - a[1])
+                - (b[1] - a[1]) * (c[0] - a[0]))
+
+    def incircle(a, b, c, p):
+        ax, ay = a[0] - p[0], a[1] - p[1]
+        bx, by = b[0] - p[0], b[1] - p[1]
+        cx_, cy_ = c[0] - p[0], c[1] - p[1]
+        det = ((ax * ax + ay * ay) * (bx * cy_ - by * cx_)
+               - (bx * bx + by * by) * (ax * cy_ - ay * cx_)
+               + (cx_ * cx_ + cy_ * cy_) * (ax * by - ay * bx))
+        return det if orient(a, b, c) > 0 else -det
+
+    triangles = [(n, n + 1, n + 2)]
+    eps = 1e-12 * (span ** 4)
+
+    for point_index in range(n):
+        point = all_points[point_index]
+        bad = [
+            tri for tri in triangles
+            if incircle(*(all_points[k] for k in tri), point) >= -eps
+        ]
+        edge_counts = {}
+        for tri in bad:
+            for edge in ((tri[0], tri[1]), (tri[1], tri[2]), (tri[2], tri[0])):
+                key = tuple(sorted(edge))
+                edge_counts[key] = edge_counts.get(key, 0) + 1
+        bad_set = set(bad)
+        triangles = [tri for tri in triangles if tri not in bad_set]
+
+        for (u, v), count in edge_counts.items():
+            if count == 1:
+                tri = (u, v, point_index)
+                area2 = orient(*(all_points[k] for k in tri))
+                if abs(area2) > 1e-14 * span * span:
+                    triangles.append(tri if area2 > 0 else (v, u, point_index))
+
+    result = [
+        tri for tri in triangles
+        if all(index < n for index in tri)
+    ]
+    if not result:
+        raise ValueError("Échec de construction de la triangulation de Delaunay.")
+    return result
+
+
+def generate_triangular_function(base_function, symmetric=True):
+    """Construit une interpolation barycentrique sur une Delaunay du carré unité."""
+    if not callable(base_function):
+        raise ValueError("La fonction de référence doit être appelable.")
+
+    # Les neuf nœuds garantissent la couverture du carré. Les valeurs sont
+    # toutes évaluées par la fonction de référence, sans modifier celle-ci.
+    points = [
+        (0.0, 0.0), (0.5, 0.0), (1.0, 0.0),
+        (1.0, 0.5), (1.0, 1.0), (0.5, 1.0),
+        (0.0, 1.0), (0.0, 0.5), (0.5, 0.5),
+    ]
+    values = {point: float(base_function(*point)) for point in points}
+    if not all(math.isfinite(value) for value in values.values()):
+        raise ValueError("La fonction de référence produit une valeur non finie.")
+
+    index_triangles = _delaunay_bowyer_watson(points)
+    triangles = [tuple(points[i] for i in tri) for tri in index_triangles]
+
+    def interpolate(x, y):
+        x, y = float(x), float(y)
+        if not (math.isfinite(x) and math.isfinite(y)):
+            raise ValueError("Les coordonnées doivent être finies.")
+        tol = 1e-12
+        if x < -tol or x > 1.0 + tol or y < -tol or y > 1.0 + tol:
+            raise ValueError("Le point doit appartenir au carré unité [0, 1]².")
+        x = min(1.0, max(0.0, x))
+        y = min(1.0, max(0.0, y))
+
+        # Restitution exacte des nœuds de contrôle.
+        for point, value in values.items():
+            if abs(x - point[0]) <= tol and abs(y - point[1]) <= tol:
+                return value
+
+        for a, b, c in triangles:
+            ax, ay = a
+            bx, by = b
+            cx, cy = c
+            det = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+            if abs(det) <= 1e-15:
+                continue
+            wa = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / det
+            wb = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / det
+            wc = 1.0 - wa - wb
+            if min(wa, wb, wc) >= -tol:
+                result = wa * values[a] + wb * values[b] + wc * values[c]
+                return max(0.0, min(1.0, result))
+
+        raise ValueError("Aucun triangle de Delaunay ne couvre le point demandé.")
+
+    return interpolate, {
+        "type": "Interpolation triangulaire linéaire Delaunay",
+        "domaine": "Carré unité complet [0,1]²",
+        "algorithme": "Bowyer-Watson",
+        "triangles": len(triangles),
+        "sommets": points,
+        "methode": "Interpolation barycentrique par morceaux",
+        "valeurs_sommets": {str(point): values[point] for point in points},
+    }
+
+
+def generate_triangular_from_code(code, symmetric=False, base_function=None):
+    """Construit l'interpolation triangulaire à partir de la fonction historique."""
+    if base_function is None:
+        if symmetric:
+            base_function, _ = generate_fuzzy_function(code)
+        else:
+            base_function, _ = generate_asymmetric_function(code)
+    return generate_triangular_function(base_function, symmetric=symmetric)
+
+
+def generate_idw_function(points, values, power=2.0):
+    """Construit une fonction IDW continue passant exactement par les ancres."""
+    if len(points) != len(values) or len(points) < 2:
+        raise ValueError("Il faut au moins deux points et autant de valeurs.")
+    if not math.isfinite(float(power)) or float(power) <= 0:
+        raise ValueError("La puissance IDW doit être strictement positive.")
+
+    anchors = []
+    for point, value in zip(points, values):
+        if len(point) != 2:
+            raise ValueError("Chaque ancre doit avoir deux coordonnées.")
+        x0, y0 = float(point[0]), float(point[1])
+        v0 = float(value)
+        if not (0.0 <= x0 <= 1.0 and 0.0 <= y0 <= 1.0):
+            raise ValueError("Les ancres doivent appartenir au carré unité.")
+        if not (0.0 <= v0 <= 1.0):
+            raise ValueError("Les valeurs d'ancrage doivent être entre 0 et 1.")
+        if any(math.hypot(x0 - ax, y0 - ay) <= 1e-14 for ax, ay, _ in anchors):
+            raise ValueError("Deux ancres ont les mêmes coordonnées.")
+        anchors.append((x0, y0, v0))
+
+    p = float(power)
+
+    def fuzzy_func(x, y):
+        x, y = float(x), float(y)
+        if not (math.isfinite(x) and math.isfinite(y)):
+            raise ValueError("Les coordonnées doivent être finies.")
+        distances = [math.hypot(x - ax, y - ay) for ax, ay, _ in anchors]
+        for distance, (_, _, value) in zip(distances, anchors):
+            if distance <= 1e-14:
+                return value
+        weights = [1.0 / (distance ** p) for distance in distances]
+        denominator = sum(weights)
+        result = sum(weight * anchor[2]
+                     for weight, anchor in zip(weights, anchors)) / denominator
+        return max(min(v for _, _, v in anchors),
+                   min(max(v for _, _, v in anchors), result))
+
+    return fuzzy_func
+
+
+def generate_idw_from_code(code, symmetric=False, power=IDW_POWER, base_function=None):
+    """Construit un IDW à partir des valeurs réellement données par la fonction historique.
+
+    La fonction historique est évaluée aux points de contrôle : aucune table
+    indépendante de conversion code -> valeur n'est utilisée.
+    """
+    if symmetric:
+        if len(code) != 3:
+            raise ValueError("Un code symétrique doit comporter trois chiffres.")
+        points = [(1.0, 0.0), (0.0, 1.0), (0.5, 0.5),
+                  (0.5, 1.0), (1.0, 0.5)]
+    else:
+        if len(code) == 5:
+            points = [(1.0, 0.0), (0.5, 0.5), (0.5, 1.0),
+                      (0.0, 1.0), (1.0, 0.5)]
+        elif len(code) == 4:
+            points = [(1.0, 0.0), (0.5, 0.5), (0.5, 1.0), (0.0, 1.0)]
+        else:
+            raise ValueError("Un code asymétrique doit comporter quatre ou cinq chiffres.")
+
+    if base_function is None:
+        if symmetric:
+            base_function, _ = generate_fuzzy_function(code)
+        else:
+            base_function, _ = generate_asymmetric_function(code)
+    print("DEBUG IDW")
+    print("Code :", code)
+    print("Mode symétrique :", symmetric)
+    print("Points :", points)
+   
+    print("Puissance :", power)
+    # Les valeurs IDW sont strictement celles du générateur de référence.
+    values = [float(base_function(x, y)) for x, y in points]
+    print("Valeurs des ancres :", values)
+
+    func = generate_idw_function(points, values, power=power)
+
+    for point in points:
+        print("Test IDW", point, "=", func(*point))
+
+    return func    
+    
 
 
 
@@ -1917,44 +2252,200 @@ def generate_fuzzy_function(code):
     return fuzzy_func, params
     
 def generate_asymmetric_function(code):
+    """
+    Génère une fonction asymétrique.
+
+    Nouveau format (5 chiffres), conforme à l'ordre des questions du dialogue :
+      c1 = F(0,1), c2 = F(0.5,0.5), c3 = F(0.5,1),
+      c4 = F(1,0), c5 = F(1,0.5).
+    La fonction est une interpolation linéaire par morceaux sur une
+    triangulation de Delaunay des 7 sommets/ancres, dont les coins
+    diagonaux F(0,0)=0 et F(1,1)=1.
+
+    Ancien format (4 chiffres) : formule historique conservée pour
+    assurer la compatibilité des projets existants.
+    """
     vals = {
-        "0": 1.0,
-        "1": 0.75,
-        "2": 0.5,
-        "3": 0.25,
-        "4": 0.0
+        "0": 1.0, "1": 0.75, "2": 0.5, "3": 0.25, "4": 0.0
     }
 
-    vA1B0 = vals[code[0]]
-    vA05B05 = vals[code[1]]
-    vA05B1 = vals[code[2]]
-    vA0B1 = vals[code[3]]
+    if not isinstance(code, str) or any(char not in vals for char in code):
+        raise ValueError("Le code doit contenir uniquement les chiffres 0 à 4.")
+
+    if len(code) not in (4, 5):
+        raise ValueError("Le code doit contenir 4 ou 5 chiffres.")
+
+    if len(code) == 4:
+        vA1B0 = vals[code[0]]
+        vA05B05 = vals[code[1]]
+        vA05B1 = vals[code[2]]
+        vA0B1 = vals[code[3]]
+
+        def legacy_fuzzy_func(x, y):
+            if x == 1 and y == 0:
+                return vA1B0
+            elif x == 0.5 and y == 0.5:
+                return vA05B05
+            elif x == 0.5 and y == 1:
+                return vA05B1
+            elif x == 0 and y == 1:
+                return vA0B1
+            value = (vA05B05 * x * y
+                     + vA05B1 * x * abs(x - y)
+                     + vA0B1 * (1 - x) * y)
+            return max(0.0, min(1.0, value))
+
+        return legacy_fuzzy_func, {
+            "type": "asymétrique historique (code à 4 chiffres)",
+            "code": code,
+            "points_clés": {
+                "(1,0)": vA1B0, "(0.5,0.5)": vA05B05,
+                "(0.5,1)": vA05B1, "(0,1)": vA0B1
+            },
+            "compatibilite": "Formule historique conservée."
+        }
+
+    if len(code) != 5:
+        raise ValueError("Une fonction asymétrique nouvelle exige un code à 5 chiffres.")
+
+    v1, v2, v3, v4, v5 = (vals[char] for char in code)
+    points = [
+        (0.0, 0.0),  # F(0,0)=0
+        (0.0, 1.0),  # Q1
+        (0.5, 0.5),  # Q2
+        (0.5, 1.0),  # Q3
+        (1.0, 0.0),  # Q4
+        (1.0, 0.5),  # Q5
+        (1.0, 1.0),  # F(1,1)=1
+    ]
+
+    values = {
+        (0.0, 0.0): 0.0,
+        (0.0, 1.0): v1,
+        (0.5, 0.5): v2,
+        (0.5, 1.0): v3,
+        (1.0, 0.0): v4,
+        (1.0, 0.5): v5,
+        (1.0, 1.0): 1.0,
+    }
+
+    index_triangles = _delaunay_bowyer_watson(points)
+    triangles = [tuple(points[index] for index in triangle)
+                 for triangle in index_triangles]
+
+    # --------------------------------------------------
+    # VALIDATION ANALYTIQUE DE MONOTONIE
+    # --------------------------------------------------
+    # Sur chaque triangle, l'interpolation est affine : ses deux
+    # dérivées partielles sont constantes. Il suffit donc de vérifier
+    # qu'elles sont positives ou nulles sur chacun des triangles.
+    tolerance_mono = 1e-10
+    violations = []
+
+    for i, (a, b, c) in enumerate(triangles, start=1):
+        ax, ay = a
+        bx, by = b
+        cx, cy = c
+
+        fa = values[a]
+        fb = values[b]
+        fc = values[c]
+
+        determinant = (
+            (bx - ax) * (cy - ay)
+            - (cx - ax) * (by - ay)
+        )
+
+        if abs(determinant) <= 1e-15:
+            raise ValueError(
+                f"Triangle {i} dégénéré dans le code {code}."
+            )
+
+        # Dérivée partielle selon A (x).
+        df_da = (
+            (fb - fa) * (cy - ay)
+            - (fc - fa) * (by - ay)
+        ) / determinant
+
+        # Dérivée partielle selon B (y).
+        df_db = (
+            (bx - ax) * (fc - fa)
+            - (cx - ax) * (fb - fa)
+        ) / determinant
+
+        if df_da < -tolerance_mono:
+            violations.append(
+                f"Triangle {i}: dF/dA = {df_da:.6f}"
+            )
+
+        if df_db < -tolerance_mono:
+            violations.append(
+                f"Triangle {i}: dF/dB = {df_db:.6f}"
+            )
+
+    # Refus immédiat : cette exception est interceptée dans
+    # run_aggregation(), avant tout traitement spatial ou écriture.
+    if violations:
+        details = "\n".join(violations)
+        raise ValueError(
+            f"Code asymétrique refusé : {code}\n"
+            "La fonction générée n'est pas monotone.\n"
+            f"Violations détectées :\n{details}"
+        )
 
     def fuzzy_func(x, y):
-        if x == 1 and y == 0:
-            return vA1B0
-        elif x == 0.5 and y == 0.5:
-            return vA05B05
-        elif x == 0.5 and y == 1:
-            return vA05B1
-        elif x == 0 and y == 1:
-            return vA0B1
-        # Interpolation générique
-        val = vA05B05 * x * y + vA05B1 * x * abs(x - y) + vA0B1 * (1 - x) * y
-        return max(0, min(1, val))
-    params = {
-        "type": "asymétrique générée",
+        x, y = float(x), float(y)
+        if not (math.isfinite(x) and math.isfinite(y)):
+            raise ValueError("Les coordonnées doivent être finies.")
+        tolerance = 1e-12
+        if (x < -tolerance or x > 1.0 + tolerance
+                or y < -tolerance or y > 1.0 + tolerance):
+            raise ValueError("Le point doit appartenir au carré unité [0,1]².")
+        x = min(1.0, max(0.0, x))
+        y = min(1.0, max(0.0, y))
+
+        for point, value in values.items():
+            if abs(x - point[0]) <= tolerance and abs(y - point[1]) <= tolerance:
+                return value
+
+        for a, b, c in triangles:
+            ax, ay = a
+            bx, by = b
+            cx, cy = c
+            determinant = ((by - cy) * (ax - cx)
+                           + (cx - bx) * (ay - cy))
+            if abs(determinant) <= 1e-15:
+                continue
+            wa = ((by - cy) * (x - cx)
+                  + (cx - bx) * (y - cy)) / determinant
+            wb = ((cy - ay) * (x - cx)
+                  + (ax - cx) * (y - cy)) / determinant
+            wc = 1.0 - wa - wb
+            if min(wa, wb, wc) >= -tolerance:
+                result = wa * values[a] + wb * values[b] + wc * values[c]
+                return max(0.0, min(1.0, result))
+
+        raise ValueError("Aucun triangle ne couvre le point demandé.")
+
+    return fuzzy_func, {
+        "type": "asymétrique triangulée (code à 5 chiffres)",
         "code": code,
+        "domaine": "[0,1]²",
+        "algorithme": "Interpolation barycentrique linéaire sur Delaunay",
+        "triangles": len(triangles),
         "points_clés": {
-            "(1,0)": vA1B0,
-            "(0.5,0.5)": vA05B05,
-            "(0.5,1)": vA05B1,
-            "(0,1)": vA0B1
+            "(0,1)": v1,
+            "(0.5,0.5)": v2,
+            "(0.5,1)": v3,
+            "(1,0)": v4,
+            "(1,0.5)": v5,
+            "(0,0)": 0.0,
+            "(1,1)": 1.0
         },
-        "approximation": "vA05B05 * x * y + vA05B1 * x * |x - y| + vA0B1 * (1 - x) * y"
+        "continuite": "Continue sur le carré unité",
+        "bornes": "[0,1] garanties par interpolation convexe"
     }
 
-    return fuzzy_func, params
 import re
 from qgis.core import QgsVectorLayer, QgsProject
 import psycopg2

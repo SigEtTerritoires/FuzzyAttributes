@@ -28,74 +28,129 @@ class AggregationFunctionDialog(QDialog, Ui_AggregationFunctionDialog):
     def toggle_symmetry_section(self, state):
         visible = state == Qt.CheckState.Checked  # Qt.CheckState.Checked = 2
         self.group4.setVisible(visible)
+        self.group5.setVisible(visible)
         self.line.setVisible(visible)
         self.label_symmetry_test.setVisible(visible)
 
     def get_selected_values(self):
         """
-        Retourne un code à 4 chiffres représentant les valeurs sélectionnées.
-        - Si le groupe 4 est masqué, le dernier chiffre = premier (symétrie).
-        - Si un groupe visible n’a pas de case cochée, affiche un message et retourne None.
-        """
-        result = ""
+        Retourne un code à cinq chiffres :
+        Q1=F(0,1), Q2=F(0.5,0.5), Q3=F(0.5,1),
+        Q4=F(1,0), Q5=F(1,0.5).
 
-        # Vérification des groupes 1 à 3
-        for group in [1, 2, 3]:
-            selected = False
+        Si la vérification de symétrie est désactivée, les points inversés
+        sont déduits : Q4=Q1 et Q5=Q3.
+        """
+        selected_values = []
+
+        # Les trois questions de base sont toujours nécessaires.
+        for group in (1, 2, 3):
+            selected = None
             for i in range(1, 6):
                 radio = getattr(self, f"radio{group}_{i}")
                 if radio.isChecked():
-                    result += str(i - 1)
-                    selected = True
+                    selected = str(i - 1)
                     break
-            if not selected:
-                QMessageBox.warning(self, "Erreur", f"Aucune option sélectionnée pour le Critère {group}.")
+
+            if selected is None:
+                QMessageBox.warning(
+                    self, "Erreur",
+                    f"Aucune option sélectionnée pour le Critère {group}."
+                )
                 return None
 
-        # Groupe 4 (selon visibilité)
-        if self.group4.isVisible():
-            selected = False
-            for i in range(1, 6):
-                radio = getattr(self, f"radio4_{i}")
-                if radio.isChecked():
-                    result += str(i - 1)
-                    selected = True
-                    break
-            if not selected:
-                QMessageBox.warning(self, "Erreur", "Aucune option sélectionnée pour le Critère 4.")
-                return None
+            selected_values.append(selected)
+
+        if self.checkSymmetry.isChecked():
+            # Les deux questions inversées sont indépendantes.
+            for group in (4, 5):
+                selected = None
+                for i in range(1, 6):
+                    radio = getattr(self, f"radio{group}_{i}")
+                    if radio.isChecked():
+                        selected = str(i - 1)
+                        break
+
+                if selected is None:
+                    QMessageBox.warning(
+                        self, "Erreur",
+                        f"Aucune option sélectionnée pour le Critère {group}."
+                    )
+                    return None
+
+                selected_values.append(selected)
         else:
-            result += result[0]  # symétrie : copie du premier
+            # Par défaut, on impose les deux égalités de symétrie.
+            selected_values.extend((selected_values[0], selected_values[2]))
 
-        return result
+        return "".join(selected_values)
 
     def set_selected_values(self, code):
         """
-        Initialise les radio buttons selon un code à 4 chiffres (chaîne).
-        Ex : "1234" -> coche radio1_2, radio2_3, radio3_4, radio4_5
-        """
-        if len(code) != 4 or not code.isdigit():
-            return  # Code invalide, on ignore
+        Initialise les réponses depuis un code à cinq chiffres.
 
-        for group in [1, 2, 3, 4]:
-            val = int(code[group - 1])  # Ex : pour "1234", val = 1, 2, 3, 4
-            radio = getattr(self, f"radio{group}_{val + 1}", None)
+        Compatibilité de lecture :
+        - ancien code à quatre chiffres : Q5 est initialisé comme Q3 ;
+        - nouveau code à cinq chiffres : les cinq réponses sont restaurées.
+
+        Un code à quatre chiffres ne permet pas de retrouver la valeur
+        historique de Q5 : elle est donc initialisée par symétrie.
+        """
+        if not isinstance(code, str) or not code.isdigit():
+            return
+
+        if len(code) == 4:
+            values = [int(char) for char in code] + [int(code[2])]
+            # L'ancien format ne mémorisait pas explicitement l'état de
+            # la case à cocher. On l'active si Q4 diffère de Q1.
+            self.checkSymmetry.setChecked(values[3] != values[0])
+        elif len(code) == 5:
+            values = [int(char) for char in code]
+            self.checkSymmetry.setChecked(
+                values[3] != values[0] or values[4] != values[2]
+            )
+        else:
+            return
+
+        for group, value in enumerate(values, start=1):
+            radio = getattr(self, f"radio{group}_{value + 1}", None)
             if radio:
                 radio.setChecked(True)
 
+        self.toggle_symmetry_section(self.checkSymmetry.checkState())
+
     def set_criteria_labels(self, nom_couche_1, nom_couche_2):
         self.group1.setTitle(
-            self.tr("Critère 1 : si le critère '{0}' est Très mauvais et le critère '{1}' est Très bon, le résultat doit être :").format(nom_couche_1, nom_couche_2)
+            self.tr(
+                "Critère 1 : si '{0}' est Très mauvais et '{1}' est Très bon, "
+                "le résultat doit être :"
+            ).format(nom_couche_1, nom_couche_2)
         )
         self.group2.setTitle(
-            self.tr("Critère 2 : si le critère '{0}' est Moyen et le critère '{1}' est Moyen, le résultat doit être :").format(nom_couche_1, nom_couche_2)
+            self.tr(
+                "Critère 2 : si '{0}' et '{1}' sont Moyens, "
+                "le résultat doit être :"
+            ).format(nom_couche_1, nom_couche_2)
         )
         self.group3.setTitle(
-            self.tr("Critère 3 : si le critère '{0}' est Moyen et le critère '{1}' est Très bon, le résultat doit être :").format(nom_couche_1, nom_couche_2)
+            self.tr(
+                "Critère 3 : si '{0}' est Moyen et '{1}' est Très bon, "
+                "le résultat doit être :"
+            ).format(nom_couche_1, nom_couche_2)
         )
         self.group4.setTitle(
-            self.tr("Critère 4 : si le critère '{0}' est Très bon et le critère '{1}' est Très mauvais, le résultat doit être :").format(nom_couche_1, nom_couche_2)
+            self.tr(
+                "Critère 4 : si '{0}' est Très bon et '{1}' est Très mauvais, "
+                "le résultat doit être :"
+            ).format(nom_couche_1, nom_couche_2)
         )
+        self.group5.setTitle(
+            self.tr(
+                "Critère 5 : si '{0}' est Très bon et '{1}' est Moyen, "
+                "le résultat doit être :"
+            ).format(nom_couche_1, nom_couche_2)
+        )
+
     def load_translator(self):
         from qgis.PyQt.QtCore import QTranslator, QLocale, QCoreApplication
         from qgis.core import QgsApplication

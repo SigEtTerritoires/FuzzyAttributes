@@ -149,24 +149,20 @@ Voulez-vous continuer ?</comment>
         <translation type="vanished">Criterion 3</translation>
     </message>
     <message>
-        <location filename="../aggregation_function_dialog.py" line="88"/>
         <source>Critère 1 : si le critère &apos;{0}&apos; est Très mauvais et le critère &apos;{1}&apos; est Très bon, le résultat doit être :</source>
-        <translation>Criterion 1: if criterion ‘{0}’ is Very Bad and criterion ‘{1}’ is Very Good, the result must be :</translation>
+        <translation type="vanished">Criterion 1: if criterion ‘{0}’ is Very Bad and criterion ‘{1}’ is Very Good, the result must be :</translation>
     </message>
     <message>
-        <location filename="../aggregation_function_dialog.py" line="91"/>
         <source>Critère 2 : si le critère &apos;{0}&apos; est Moyen et le critère &apos;{1}&apos; est Moyen, le résultat doit être :</source>
-        <translation>Criterion 2: if criterion ‘{0}’ is Medium and criterion ‘{1}’ is Medium, the result must be :</translation>
+        <translation type="vanished">Criterion 2: if criterion ‘{0}’ is Medium and criterion ‘{1}’ is Medium, the result must be :</translation>
     </message>
     <message>
-        <location filename="../aggregation_function_dialog.py" line="94"/>
         <source>Critère 3 : si le critère &apos;{0}&apos; est Moyen et le critère &apos;{1}&apos; est Très bon, le résultat doit être :</source>
-        <translation>Criterion 3: if criterion ‘{0}’ is Average and criterion ‘{1}’ is Very good, the result must be :</translation>
+        <translation type="vanished">Criterion 3: if criterion ‘{0}’ is Average and criterion ‘{1}’ is Very good, the result must be :</translation>
     </message>
     <message>
-        <location filename="../aggregation_function_dialog.py" line="97"/>
         <source>Critère 4 : si le critère &apos;{0}&apos; est Très bon et le critère &apos;{1}&apos; est Très mauvais, le résultat doit être :</source>
-        <translation>Criterion 4: if criterion ‘{0}’ is Very Good and criterion ‘{1}’ is Very Bad, the result must be :</translation>
+        <translation type="vanished">Criterion 4: if criterion ‘{0}’ is Very Good and criterion ‘{1}’ is Very Bad, the result must be :</translation>
     </message>
     <message>
         <source>Test de symétrie des réponses</source>
@@ -180,12 +176,55 @@ Voulez-vous continuer ?</comment>
         <source>Vérifier la symétrie</source>
         <translation type="vanished">Check symmetry</translation>
     </message>
+    <message>
+        <location filename="../aggregation_function_dialog.py" line="127"/>
+        <source>Critère 1 : si &apos;{0}&apos; est Très mauvais et &apos;{1}&apos; est Très bon, le résultat doit être :</source>
+        <translation>Criterion 1: if &apos;{0}&apos; is Very poor and &apos;{1}&apos; is Very good, the result must be:</translation>
+    </message>
+    <message>
+        <location filename="../aggregation_function_dialog.py" line="133"/>
+        <source>Critère 2 : si &apos;{0}&apos; et &apos;{1}&apos; sont Moyens, le résultat doit être :</source>
+        <translation>Criterion 2: if &apos;{0}&apos; and &apos;{1}&apos; are Medium, the result must be:</translation>
+    </message>
+    <message>
+        <location filename="../aggregation_function_dialog.py" line="139"/>
+        <source>Critère 3 : si &apos;{0}&apos; est Moyen et &apos;{1}&apos; est Très bon, le résultat doit être :</source>
+        <translation>Criterion 3: if &apos;{0}&apos; is Medium and &apos;{1}&apos; is Very good, the result must be:</translation>
+    </message>
+    <message>
+        <location filename="../aggregation_function_dialog.py" line="145"/>
+        <source>Critère 4 : si &apos;{0}&apos; est Très bon et &apos;{1}&apos; est Très mauvais, le résultat doit être :</source>
+        <translation>Criterion 4: if &apos;{0}&apos; is Very good and &apos;{1}&apos; is Very poor, the result must be:</translation>
+    </message>
+    <message>
+        <location filename="../aggregation_function_dialog.py" line="151"/>
+        <source>Critère 5 : si &apos;{0}&apos; est Très bon et &apos;{1}&apos; est Moyen, le résultat doit être :</source>
+        <translation>Criterion 5: if &apos;{0}&apos; is Very good and &apos;{1}&apos; is Medium, the result must be:</translation>
+    </message>
 </context>
 <context>
     <name>Dialog</name>
     <message>
         <source>Dialog</source>
         <translation type="obsolete">Dialog</translation>
+    </message>
+</context>
+<context>
+    <name>Difference2DWidget</name>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="347"/>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="348"/>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="349"/>
+        <source>Carte des écarts absolus (0–1)</source>
+        <translation>Absolute difference map (0–1)</translation>
     </message>
 </context>
 <context>
@@ -259,106 +298,111 @@ Voulez-vous continuer ?</comment>
         <translation type="vanished">Treatment results are unexpected</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="576"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="578"/>
         <source>Aucune couche valide</source>
         <translation>No valid layer</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="579"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="581"/>
         <source>Aucune couche vectorielle provenant d’un fichier .gpkg ou d’une base PostGIS n’est chargée dans le projet.
 Veuillez en ajouter une pour utiliser ce plugin.</source>
         <translation>No vector layer from a .gpkg file is loaded in the project.
 Please add one to use this plugin.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="784"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="786"/>
         <source>La sortie n&apos;est pas une couche vectorielle valide</source>
         <translation>Output is not a valid vector layer</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="822"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="824"/>
         <source>Type de sortie non supporté (uniquement GPKG ou PostGIS)</source>
         <translation>Output type not supported (only GPKG or PostGIS)</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="832"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="834"/>
         <source>Aucune fonction sélectionnée</source>
         <translation>No function selected</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="833"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="835"/>
         <source>Veuillez d&apos;abord sélectionner une fonction d&apos;agrégation floue.</source>
         <translation>Please select a fuzzy aggregation function first.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="854"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="952"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="969"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="973"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="1180"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="1684"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="1723"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="856"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1014"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1031"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1035"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1274"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1799"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1838"/>
         <source>Erreur</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="856"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="858"/>
         <source>Pour l&apos;instant le plugin ne peut traiter que des couches de même type (deux GPKG ou deux PostGIS).</source>
         <translation>For now, the plugin can only process layers of the same type (two GPKG or two PostGIS).</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="969"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1004"/>
+        <source>Fonction non autorisée</source>
+        <translation>Function not allowed</translation>
+    </message>
+    <message>
+        <location filename="../fuzzyaggregate_dialog.py" line="1031"/>
         <source>Veuillez sélectionner une opération.</source>
         <translation>Please select an operation.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="973"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1035"/>
         <source>Tous les champs doivent être remplis.</source>
         <translation>All fields must be completed.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1047"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="1251"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1141"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1366"/>
         <source>0 – 0.125 (mauvais)</source>
         <translation>0 – 0.125 (very poor)</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1048"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="1252"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1142"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1367"/>
         <source>0.125 – 0.375 (médiocre)</source>
         <translation>0.125 – 0.375 (poor)</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1049"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="1253"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1143"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1368"/>
         <source>0.375 – 0.625 (moyen)</source>
         <translation>0.375 – 0.625 (average)</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1050"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="1254"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1144"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1369"/>
         <source>0.625 – 0.875 (bon)</source>
         <translation>0.625 – 0.875 (good)</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1051"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="1255"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1145"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1370"/>
         <source>0.875 – 1.0 (très bon)</source>
         <translation>0.875 – 1.0 (very good)</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1107"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="1304"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1201"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1419"/>
         <source>Légende Above/Below</source>
         <translation>Above/Below Legend</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1180"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1274"/>
         <source>Champs introuvables dans la couche résultante.</source>
         <translation>Fields not found in the resulting layer.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1355"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1470"/>
         <source>Succès</source>
         <translation>Success</translation>
     </message>
@@ -367,13 +411,13 @@ Please add one to use this plugin.</translation>
         <translation type="vanished">The metafuzzy table could not be loaded.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1684"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1799"/>
         <source>Aucune couche sélectionnée.</source>
         <translation>No layer selected.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1689"/>
-        <location filename="../fuzzyaggregate_dialog.py" line="1731"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1804"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1846"/>
         <source>Info</source>
         <translation>Info</translation>
     </message>
@@ -382,7 +426,7 @@ Please add one to use this plugin.</translation>
         <translation type="vanished">No ‘metafuzzy’ table found in GeoPackage.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1740"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1855"/>
         <source>Historique des transformations</source>
         <translation>Transformation history</translation>
     </message>
@@ -405,12 +449,12 @@ Please add one to use this plugin.</translation>
         <translation type="vanished">View transformation history</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="922"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="924"/>
         <source>Vérification de la combinaison</source>
         <translation>Verification of the combination</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="923"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="925"/>
         <source>La combinaison semble incohérente :
 
 {0}
@@ -423,108 +467,113 @@ Voulez-vous procéder quand même ?</source>
 Do you want to proceed anyway?</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="952"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1014"/>
         <source>La fonction d’agrégation n’a pas pu être générée.</source>
         <translation>The aggregation function could not be generated.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1355"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1470"/>
         <source>Couche &apos;{output_name}&apos; créée avec succès.</source>
         <translation>Layer ‘{output_name}’ successfully created.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1518"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1633"/>
         <source>Impossible de charger la table &apos;metafuzzy&apos; dans QGIS</source>
         <comment>FuzzyPlugin</comment>
         <translation>Unable to load the ‘metafuzzy’ table in QGIS</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1524"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1639"/>
         <source>Source inconnue (ni GPKG ni PostGIS)</source>
         <comment>FuzzyPlugin</comment>
         <translation>Unknown source (neither GPKG nor PostGIS)</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1689"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1804"/>
         <source>1393 Impossible de créer ou charger la table &apos;metafuzzy&apos;.</source>
         <translation>1393 Unable to create or load the ‘metafuzzy’ table.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1724"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1839"/>
         <source>Format de source non reconnu (ni GPKG ni PostGIS).</source>
         <translation>Unrecognized source format (neither GPKG nor PostGIS).</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1732"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1847"/>
         <source>Aucune table &apos;metafuzzy&apos; trouvée.</source>
         <translation>No ‘metafuzzy’ table found.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1870"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1972"/>
         <source>Règle 1 violée : R3 (A=0,5 ; B=1) doit être &gt;= max(R1, R2).</source>
         <translation>Rule 1 violated: R3 (A=0.5; B=1) must be &gt;= max(R1, R2).</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="1874"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="1976"/>
         <source>Règle 2 violée : R3 (A=0,5 ; B=1) doit être &gt;= 0,5.</source>
-        <translation></translation>
+        <translation>Rule 2 violated: R3 (A=0.5; B=1) must be &gt;= 0.5.</translation>
     </message>
 </context>
 <context>
     <name>FuzzyAttributes</name>
     <message>
-        <location filename="../FuzzyAttributes_plugin.py" line="143"/>
+        <location filename="../FuzzyAttributes_plugin.py" line="145"/>
         <source>Agrégation floue</source>
         <translation>Fuzzy aggregation</translation>
     </message>
     <message>
-        <location filename="../FuzzyAttributes_plugin.py" line="148"/>
+        <location filename="../FuzzyAttributes_plugin.py" line="150"/>
         <source>Texte → Flou</source>
         <translation>Text → Fuzzy</translation>
     </message>
     <message>
-        <location filename="../FuzzyAttributes_plugin.py" line="158"/>
+        <location filename="../FuzzyAttributes_plugin.py" line="160"/>
         <source>FuzzyRaster</source>
         <translation>FuzzyRaster</translation>
     </message>
     <message>
-        <location filename="../FuzzyAttributes_plugin.py" line="163"/>
+        <location filename="../FuzzyAttributes_plugin.py" line="165"/>
         <source>Agrégation Raster</source>
         <translation>Raster aggregation</translation>
     </message>
     <message>
-        <location filename="../FuzzyAttributes_plugin.py" line="168"/>
+        <location filename="../FuzzyAttributes_plugin.py" line="170"/>
         <source>Classes → Flou</source>
         <translation>Classes → Fuzzy</translation>
     </message>
     <message>
-        <location filename="../FuzzyAttributes_plugin.py" line="138"/>
-        <location filename="../FuzzyAttributes_plugin.py" line="217"/>
+        <location filename="../FuzzyAttributes_plugin.py" line="180"/>
+        <source>Laboratoire des agrégateurs</source>
+        <translation>Aggregator laboratory</translation>
+    </message>
+    <message>
+        <location filename="../FuzzyAttributes_plugin.py" line="140"/>
+        <location filename="../FuzzyAttributes_plugin.py" line="229"/>
         <source>Fuzzy Plugin</source>
         <translation>Fuzzy Plugin</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="2083"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="2574"/>
         <source>0 – 0.125 (mauvais)</source>
         <translation>0 – 0.125 (very poor)</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="2084"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="2575"/>
         <source>0.125 – 0.375 (médiocre)</source>
         <translation>0.125 – 0.375 (poor)</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="2085"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="2576"/>
         <source>0.375 – 0.625 (moyen)</source>
         <translation>0.375 – 0.625 (average)</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="2086"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="2577"/>
         <source>0.625 – 0.875 (bon)</source>
         <translation>0.625 – 0.875 (good)</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregate_dialog.py" line="2087"/>
+        <location filename="../fuzzyaggregate_dialog.py" line="2578"/>
         <source>0.875 – 1.0 (très bon)</source>
         <translation>0.875 – 1.0 (very good)</translation>
     </message>
@@ -1096,6 +1145,522 @@ Median : {median_val:.2f}</translation>
         <location filename="../fuzzyclass_dialog.ui" line="66"/>
         <source>Astuce : associez chaque valeur texte du champ sélectionné à une valeur floue comprise entre 0 et 1.</source>
         <translation>Associate each class value with a fuzzy value between 0 and 1.</translation>
+    </message>
+</context>
+<context>
+    <name>FuzzyLabDialog</name>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="5"/>
+        <location filename="../fuzzy_lab_dialog.ui" line="9"/>
+        <source>Laboratoire des agrégateurs</source>
+        <translation>Aggregator Laboratory</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="13"/>
+        <source>Environnement indépendant de test et de comparaison des opérateurs flous.</source>
+        <translation>Independent environment for testing and comparing fuzzy operators.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="20"/>
+        <source>Paramètres</source>
+        <translation>Parameters</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="22"/>
+        <source>Opérateur :</source>
+        <translation>Operator:</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="24"/>
+        <source>Valeur A :</source>
+        <translation>Value A:</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="29"/>
+        <source>Valeur B :</source>
+        <translation>Value B:</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="34"/>
+        <source>Calculer</source>
+        <translation>Calculate</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="35"/>
+        <source>Réinitialiser</source>
+        <translation>Reset</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="38"/>
+        <source>Comprendre les opérateurs</source>
+        <translation>Understanding the operators</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="43"/>
+        <source>&lt;b&gt;Valeur représentée par chaque chiffre :&lt;/b&gt;&lt;br/&gt;
+0 = 1,00&amp;nbsp;&amp;nbsp; 1 = 0,75&amp;nbsp;&amp;nbsp; 2 = 0,50&amp;nbsp;&amp;nbsp; 3 = 0,25&amp;nbsp;&amp;nbsp; 4 = 0,00
+&lt;br/&gt;&lt;br/&gt;
+&lt;b&gt;Les trois positions du code correspondent à :&lt;/b&gt;&lt;br/&gt;
+1er chiffre : A = 0 et B = 1 (ou inversement).&lt;br/&gt;
+2e chiffre : A = 0,5 et B = 0,5.&lt;br/&gt;
+3e chiffre : A = 0,5 et B = 1 (ou inversement).
+&lt;br/&gt;&lt;br/&gt;
+Les opérateurs sont symétriques : inverser A et B ne change pas le résultat. Les codes sont des identifiants techniques, pas un classement des opérateurs.
+&lt;br/&gt;&lt;br/&gt;
+&lt;b&gt;Types de fonctions :&lt;/b&gt;&lt;br/&gt;
+&lt;b&gt;Historique :&lt;/b&gt; fonction d&apos;origine, conservée pour assurer la compatibilité avec les traitements existants.&lt;br/&gt;
+&lt;b&gt;Améliorée :&lt;/b&gt; version retravaillée d&apos;une fonction, destinée à corriger certains défauts de comportement tout en conservant ses points de référence.&lt;br/&gt;
+&lt;b&gt;Triangulation :&lt;/b&gt; fonction construite par interpolation entre les points de référence, à l&apos;aide d&apos;un maillage de triangles.</source>
+        <translation>&lt;b&gt;Value represented by each digit:&lt;/b&gt;&lt;br/&gt;
+0 = 1.00&amp;nbsp;&amp;nbsp; 1 = 0.75&amp;nbsp;&amp;nbsp; 2 = 0.50&amp;nbsp;&amp;nbsp; 3 = 0.25&amp;nbsp;&amp;nbsp; 4 = 0.00
+&lt;br/&gt;&lt;br/&gt;
+&lt;b&gt;The three positions in the code correspond to:&lt;/b&gt;&lt;br/&gt;
+1st digit: A = 0 and B = 1 (or vice versa).&lt;br/&gt;
+2nd digit: A = 0.5 and B = 0.5.&lt;br/&gt;
+3rd digit: A = 0.5 and B = 1 (or vice versa).
+&lt;br/&gt;&lt;br/&gt;
+The operators are symmetric: swapping A and B does not change the result. The codes are technical identifiers, not a ranking of the operators.
+&lt;br/&gt;&lt;br/&gt;
+&lt;b&gt;Function types:&lt;/b&gt;&lt;br/&gt;
+&lt;b&gt;Legacy:&lt;/b&gt; original function, retained to ensure compatibility with existing processing workflows.&lt;br/&gt;
+&lt;b&gt;Enhanced:&lt;/b&gt; revised version of a function, intended to correct or improve its behaviour.&lt;br/&gt;
+&lt;b&gt;Triangulation:&lt;/b&gt; function built by interpolation between reference points using a triangular mesh.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="68"/>
+        <source>Résultats et propriétés</source>
+        <translation>Results and properties</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="70"/>
+        <source>Résultat de l&apos;agrégation</source>
+        <translation>Aggregation result</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="72"/>
+        <source>0,75</source>
+        <translation>0.75</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="75"/>
+        <source>Formule</source>
+        <translation>Formula</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="76"/>
+        <source>Prêt.</source>
+        <translation>Ready.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="79"/>
+        <location filename="../fuzzy_lab_dialog.py" line="964"/>
+        <source>Propriété</source>
+        <translation>Property</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="79"/>
+        <location filename="../fuzzy_lab_dialog.py" line="964"/>
+        <source>Résultat</source>
+        <translation>Result</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="79"/>
+        <location filename="../fuzzy_lab_dialog.py" line="964"/>
+        <source>Méthode</source>
+        <translation>Method</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="81"/>
+        <source>Visualisation de la surface</source>
+        <translation>Surface visualization</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.ui" line="88"/>
+        <source>Les tests de symétrie, de bornes et de monotonie sont numériques. La continuité nécessite une démonstration analytique.</source>
+        <translation>Symmetry, bounds, and monotonicity tests are numerical. Continuity requires an analytical proof.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="429"/>
+        <source>Surface 3D</source>
+        <translation>3D surface</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="430"/>
+        <source>Carte 2D</source>
+        <translation>2D map</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="437"/>
+        <source>Agrégateur A :</source>
+        <translation>Aggregator A:</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="439"/>
+        <source>Agrégateur B :</source>
+        <translation>Aggregator B:</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="450"/>
+        <source>Agrégateur A — 210_new</source>
+        <translation>Aggregator A — 210_new</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="451"/>
+        <source>Agrégateur B — 210</source>
+        <translation>Aggregator B — 210</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="501"/>
+        <source>Écarts calculés sur une grille 41 × 41.</source>
+        <translation>Differences calculated on a 41 × 41 grid.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="513"/>
+        <source>Comparaison</source>
+        <translation>Comparison</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="517"/>
+        <source>Laboratoire des agrégateurs — FuzzyAttributes</source>
+        <translation>Aggregator Laboratory — FuzzyAttributes</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="529"/>
+        <location filename="../fuzzy_lab_dialog.py" line="555"/>
+        <source>— Fonctions historiques —</source>
+        <translation>— Legacy functions —</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="535"/>
+        <location filename="../fuzzy_lab_dialog.py" line="561"/>
+        <source>— Fonctions améliorées (_new) —</source>
+        <translation>— Enhanced functions (_new) —</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="541"/>
+        <location filename="../fuzzy_lab_dialog.py" line="567"/>
+        <source>— Fonctions triangulées —</source>
+        <translation>— Triangulated functions —</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="586"/>
+        <source>Saisir A et B, puis cliquer sur Calculer.</source>
+        <translation>Enter A and B, then click Calculate.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="623"/>
+        <source>Le catalogue des fonctions _new doit contenir exactement : </source>
+        <translation>The _new function catalog must contain exactly: </translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="639"/>
+        <source>Codes _new absents du catalogue historique : </source>
+        <translation>_new codes missing from the legacy catalog: </translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="648"/>
+        <source>La triangulation du code {0} a échoué.</source>
+        <translation>Triangulation failed for code {0}.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="655"/>
+        <source>Catalogue de comparaison incomplet : {0} fonctions historiques, {1} fonctions améliorées et {2} triangulées ({3} attendues).</source>
+        <translation>Incomplete comparison catalog: {0} legacy functions, {1} enhanced functions, and {2} triangulated functions ({3} expected).</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="668"/>
+        <source>{0} — Fonction historique</source>
+        <translation>{0} — Legacy function</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="672"/>
+        <source>{0}_new — Fonction améliorée</source>
+        <translation>{0}_new — Enhanced function</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="676"/>
+        <source>{0}_tri — Interpolation triangulée</source>
+        <translation>{0}_tri — Triangulated interpolation</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="693"/>
+        <source>Sélectionner un opérateur.</source>
+        <translation>Select an operator.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="699"/>
+        <source>Expression non documentée.</source>
+        <translation>Undocumented expression.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="702"/>
+        <source>avec q = (1 − A)(1 − B).</source>
+        <translation>with q = (1 − A)(1 − B).</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="703"/>
+        <source>avec c = min(1, max(0, A + B − 0,5)) et q = (1 − A)(1 − B).</source>
+        <translation>with c = min(1, max(0, A + B − 0.5)) and q = (1 − A)(1 − B).</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="704"/>
+        <source>avec c = min(1, max(0, A + B − 0,5)).</source>
+        <translation>with c = min(1, max(0, A + B − 0.5)).</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="705"/>
+        <source>σ₀,₅ = 0,5 si A = 0 ou B = 0 ; sinon AB / (1 − A − B + 2AB), avec 0 si le dénominateur est nul.</source>
+        <translation>σ₀.₅ = 0.5 if A = 0 or B = 0; otherwise AB / (1 − A − B + 2AB), or 0 if the denominator is zero.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="706"/>
+        <source>avec q = (1 − A)(1 − B) et σ₀,₅ défini ci-dessous.</source>
+        <translation>with q = (1 − A)(1 − B) and σ₀.₅ defined below.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="707"/>
+        <source>avec q = (1 − A)(1 − B) et σ₀,₅ défini comme pour l&apos;opérateur 220.</source>
+        <translation>with q = (1 − A)(1 − B) and σ₀.₅ defined as for operator 220.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="708"/>
+        <source>avec q = (1 − A)(1 − B) et σ₀,₂₅ défini ci-dessous.</source>
+        <translation>with q = (1 − A)(1 − B) and σ₀.₂₅ defined below.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="709"/>
+        <source>avec q = (1 − A)(1 − B) et σ₀,₂₅ défini comme pour l&apos;opérateur 320.</source>
+        <translation>with q = (1 − A)(1 − B) and σ₀.₂₅ defined as for operator 320.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="710"/>
+        <source>σ₀,₂₅ = 0,25 si A = 0 ou B = 0 ; sinon AB / (1 − A − B + 2AB), avec 0 si le dénominateur est nul.</source>
+        <translation>σ₀.₂₅ = 0.25 if A = 0 or B = 0; otherwise AB / (1 − A − B + 2AB), or 0 if the denominator is zero.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="711"/>
+        <source>σ₀ = 0 si A = 0 ou B = 0 ; sinon AB / (1 − A − B + 2AB), avec 0 si le dénominateur est nul.</source>
+        <translation>σ₀ = 0 if A = 0 or B = 0; otherwise AB / (1 − A − B + 2AB), or 0 if the denominator is zero.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="712"/>
+        <source>avec q = (1 − A)(1 − B) et σ₀ défini comme pour l&apos;opérateur 420.</source>
+        <translation>with q = (1 − A)(1 − B) and σ₀ defined as for operator 420.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="734"/>
+        <source>Fonction polynomiale symétrique, avec limitation du résultat à l&apos;intervalle [0,1].</source>
+        <translation>Symmetric polynomial function, with the result clipped to the interval [0,1].</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="744"/>
+        <source>Interpolation bilinéaire sur la grille 41 × 41. α et β sont les positions relatives de (A,B) dans la cellule ; z00, z10, z01 et z11 sont les valeurs aux quatre sommets de cette cellule. Le résultat est limité à [0,1].</source>
+        <translation>Bilinear interpolation on the 41 × 41 grid. α and β are the relative positions of (A,B) within the cell; z00, z10, z01, and z11 are the values at the cell&apos;s four corners. The result is clipped to [0,1].</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="760"/>
+        <source>Dans le triangle de Delaunay contenant le point (A,B), les trois sommets sont P&lt;sub&gt;k&lt;/sub&gt; = (a&lt;sub&gt;k&lt;/sub&gt;, b&lt;sub&gt;k&lt;/sub&gt;). Les coefficients barycentriques vérifient λ&lt;sub&gt;1&lt;/sub&gt; + λ&lt;sub&gt;2&lt;/sub&gt; + λ&lt;sub&gt;3&lt;/sub&gt; = 1.</source>
+        <translation>In the Delaunay triangle containing point (A,B), the three vertices are P&lt;sub&gt;k&lt;/sub&gt; = (a&lt;sub&gt;k&lt;/sub&gt;, b&lt;sub&gt;k&lt;/sub&gt;). The barycentric coefficients satisfy λ&lt;sub&gt;1&lt;/sub&gt; + λ&lt;sub&gt;2&lt;/sub&gt; + λ&lt;sub&gt;3&lt;/sub&gt; = 1.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="762"/>
+        <source>Calcul des coefficients :</source>
+        <translation>Coefficient calculation:</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="775"/>
+        <source>Le résultat est limité à [0,1].</source>
+        <translation>The result is clipped to [0,1].</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="783"/>
+        <source>Opérateur non identifié.</source>
+        <translation>Unidentified operator.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="806"/>
+        <source>Diagnostic impossible pour {0} : {1}</source>
+        <translation>Diagnostics unavailable for {0}: {1}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="813"/>
+        <source>Opérateur inconnu : {0}</source>
+        <translation>Unknown operator: {0}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="826"/>
+        <source>Calcul effectué : A = {0:.4f} ; B = {1:.4f}</source>
+        <translation>Calculation performed: A = {0:.4f}; B = {1:.4f}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="829"/>
+        <source>Erreur</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="862"/>
+        <source>résultat non fini</source>
+        <translation>non-finite result</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="865"/>
+        <source>({0:.3f}, {1:.3f}) : {2}</source>
+        <translation>({0:.3f}, {1:.3f}): {2}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="917"/>
+        <source>Incomplet</source>
+        <translation>Incomplete</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="917"/>
+        <source>Oui</source>
+        <translation>Yes</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="919"/>
+        <source>Non</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="920"/>
+        <source>min={0:.6g} ; max={1:.6g}</source>
+        <translation>min={0:.6g}; max={1:.6g}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="924"/>
+        <source>Aucune valeur exploitable</source>
+        <translation>No usable values</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="925"/>
+        <source>{0} écart(s) ; erreur max {1:.3g}</source>
+        <translation>{0} difference(s); max error {1:.3g}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="928"/>
+        <source>{0} valeur(s) hors [0,1] ; {1}</source>
+        <translation>{0} value(s) outside [0,1]; {1}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="931"/>
+        <source>A : {0} baisse(s) ; B : {1} baisse(s)</source>
+        <translation>A: {0} decrease(s); B: {1} decrease(s)</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="934"/>
+        <source>Écart maximal entre voisins : {0:.6g} (pas de grille = 0,025)</source>
+        <translation>Maximum difference between neighboring points: {0:.6g} (grid step = 0.025)</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="938"/>
+        <source>Symétrie</source>
+        <translation>Symmetry</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="939"/>
+        <source>Comparaison numérique</source>
+        <translation>Numerical comparison</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="940"/>
+        <source>Bornes [0,1]</source>
+        <translation>Bounds [0,1]</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="941"/>
+        <source>Contrôle numérique</source>
+        <translation>Numerical check</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="942"/>
+        <source>Monotonie</source>
+        <translation>Monotonicity</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="944"/>
+        <source>Grille 41 × 41</source>
+        <translation>41 × 41 grid</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="945"/>
+        <source>Continuité</source>
+        <translation>Continuity</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="945"/>
+        <source>Non certifiée</source>
+        <translation>Not certified</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="945"/>
+        <source>Diagnostic numérique</source>
+        <translation>Numerical diagnostics</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="947"/>
+        <source>Couverture du test</source>
+        <translation>Test coverage</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="949"/>
+        <source>Grille régulière</source>
+        <translation>Regular grid</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="950"/>
+        <source>Évaluation complète</source>
+        <translation>Full evaluation</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="951"/>
+        <source>{0} point(s) en erreur</source>
+        <translation>{0} point(s) in error</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="957"/>
+        <source>Erreurs de calcul</source>
+        <translation>Calculation errors</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="958"/>
+        <source>Évaluation de la fonction</source>
+        <translation>Function evaluation</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="965"/>
+        <source>Détail</source>
+        <translation>Details</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="992"/>
+        <source>Agrégateur A — {0}</source>
+        <translation>Aggregator A — {0}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="993"/>
+        <source>Agrégateur B — {0}</source>
+        <translation>Aggregator B — {0}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="1012"/>
+        <source>Écart absolu maximal</source>
+        <translation>Maximum absolute difference</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="1014"/>
+        <source>Écart absolu moyen</source>
+        <translation>Mean absolute difference</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="1027"/>
+        <source>{0} comparé à {1} — grille de 41 × 41 points.</source>
+        <translation>{0} compared with {1} — 41 × 41 point grid.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="1030"/>
+        <source>Comparaison impossible : {0}</source>
+        <translation>Comparison impossible: {0}</translation>
     </message>
 </context>
 <context>
@@ -1756,6 +2321,57 @@ Voulez-vous continuer ?</comment>
 {fzy_path}</source>
         <translation>Metadata file not found:
 {fzy_path}</translation>
+    </message>
+</context>
+<context>
+    <name>Surface2DWidget</name>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="280"/>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="281"/>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="282"/>
+        <source>Carte 2D : couleur = résultat (0–1)</source>
+        <translation>2D map: color = result (0–1)</translation>
+    </message>
+</context>
+<context>
+    <name>Surface3DWidget</name>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="104"/>
+        <source>Cliquer-glisser pour tourner la surface.</source>
+        <translation>Click and drag to rotate the surface.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="219"/>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="220"/>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="221"/>
+        <source>Résultat</source>
+        <translation>Result</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="222"/>
+        <source>Surface d&apos;agrégation 3D</source>
+        <translation>3D aggregation surface</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="223"/>
+        <source>Cliquer-glisser pour tourner</source>
+        <translation>Click and drag to rotate</translation>
     </message>
 </context>
 <context>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>FuzzyLabDialog</class>
+ <widget class="QDialog" name="FuzzyLabDialog">
+  <property name="windowTitle"><string>Laboratoire des agrégateurs</string></property>
+  <property name="minimumSize"><size><width>760</width><height>450</height></size></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item><widget class="QLabel" name="labelTitle">
+    <property name="text"><string>Laboratoire des agrégateurs</string></property>
+    <property name="styleSheet"><string notr="true">font-size: 18pt; font-weight: bold;</string></property>
+   </widget></item>
+   <item><widget class="QLabel" name="labelSubtitle">
+    <property name="text"><string>Environnement indépendant de test et de comparaison des opérateurs flous.</string></property>
+   </widget></item>
+   <item><widget class="QFrame" name="mainFrame">
+    <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item><widget class="QGroupBox" name="groupParameters">
+      <property name="minimumSize"><size><width>260</width><height>0</height></size></property>
+      <property name="title"><string>Paramètres</string></property>
+      <layout class="QFormLayout" name="formLayout">
+       <item row="0" column="0"><widget class="QLabel" name="labelOperator"><property name="text"><string>Opérateur :</string></property></widget></item>
+       <item row="0" column="1"><widget class="QComboBox" name="comboOperator"/></item>
+       <item row="1" column="0"><widget class="QLabel" name="labelA"><property name="text"><string>Valeur A :</string></property></widget></item>
+       <item row="1" column="1"><widget class="QDoubleSpinBox" name="spinA">
+        <property name="decimals"><number>4</number></property><property name="maximum"><double>1.000000000000000</double></property>
+        <property name="singleStep"><double>0.050000000000000</double></property><property name="value"><double>0.500000000000000</double></property>
+       </widget></item>
+       <item row="2" column="0"><widget class="QLabel" name="labelB"><property name="text"><string>Valeur B :</string></property></widget></item>
+       <item row="2" column="1"><widget class="QDoubleSpinBox" name="spinB">
+        <property name="decimals"><number>4</number></property><property name="maximum"><double>1.000000000000000</double></property>
+        <property name="singleStep"><double>0.050000000000000</double></property><property name="value"><double>0.500000000000000</double></property>
+       </widget></item>
+       <item row="3" column="0" colspan="2"><widget class="QPushButton" name="buttonCalculate"><property name="text"><string>Calculer</string></property></widget></item>
+       <item row="4" column="0" colspan="2"><widget class="QPushButton" name="buttonReset"><property name="text"><string>Réinitialiser</string></property></widget></item>
+       <item row="5" column="0" colspan="2">
+        <widget class="QGroupBox" name="groupOperatorHelp">
+         <property name="title"><string>Comprendre les opérateurs</string></property>
+         <layout class="QVBoxLayout" name="verticalLayoutOperatorHelp">
+          <item>
+           <widget class="QLabel" name="labelOperatorHelp">
+            <property name="text">
+             <string>&lt;b&gt;Valeur représentée par chaque chiffre :&lt;/b&gt;&lt;br/&gt;
+0 = 1,00&amp;nbsp;&amp;nbsp; 1 = 0,75&amp;nbsp;&amp;nbsp; 2 = 0,50&amp;nbsp;&amp;nbsp; 3 = 0,25&amp;nbsp;&amp;nbsp; 4 = 0,00
+&lt;br/&gt;&lt;br/&gt;
+&lt;b&gt;Les trois positions du code correspondent à :&lt;/b&gt;&lt;br/&gt;
+1er chiffre : A = 0 et B = 1 (ou inversement).&lt;br/&gt;
+2e chiffre : A = 0,5 et B = 0,5.&lt;br/&gt;
+3e chiffre : A = 0,5 et B = 1 (ou inversement).
+&lt;br/&gt;&lt;br/&gt;
+Les opérateurs sont symétriques : inverser A et B ne change pas le résultat. Les codes sont des identifiants techniques, pas un classement des opérateurs.
+&lt;br/&gt;&lt;br/&gt;
+&lt;b&gt;Types de fonctions :&lt;/b&gt;&lt;br/&gt;
+&lt;b&gt;Historique :&lt;/b&gt; fonction d'origine, conservée pour assurer la compatibilité avec les traitements existants.&lt;br/&gt;
+&lt;b&gt;Améliorée :&lt;/b&gt; version retravaillée d'une fonction, destinée à corriger certains défauts de comportement tout en conservant ses points de référence.&lt;br/&gt;
+&lt;b&gt;Triangulation :&lt;/b&gt; fonction construite par interpolation entre les points de référence, à l'aide d'un maillage de triangles.</string>
+            </property>
+            <property name="wordWrap"><bool>true</bool></property>
+            <property name="textFormat"><enum>Qt::RichText</enum></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget></item>
+     <item><widget class="QGroupBox" name="groupResults">
+      <property name="title"><string>Résultats et propriétés</string></property>
+      <layout class="QVBoxLayout" name="verticalLayoutResults">
+       <item><widget class="QLabel" name="labelResultCaption"><property name="text"><string>Résultat de l'agrégation</string></property></widget></item>
+       <item><widget class="QLabel" name="labelResult">
+        <property name="minimumSize"><size><width>0</width><height>65</height></size></property><property name="text"><string>0,75</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property><property name="styleSheet"><string notr="true">font-size: 25pt; font-weight: bold; color: #26834a;</string></property>
+       </widget></item>
+       <item><widget class="QLabel" name="labelFormula"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Formule</string></property></widget></item>
+       <item><widget class="QLabel" name="labelStatus"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Prêt.</string></property></widget></item>
+       <item><widget class="QTableWidget" name="tableProperties">
+        <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property><property name="alternatingRowColors"><bool>true</bool></property>
+        <column><property name="text"><string>Propriété</string></property></column><column><property name="text"><string>Résultat</string></property></column><column><property name="text"><string>Méthode</string></property></column>
+       </widget></item>
+       <item><widget class="QLabel" name="labelSurfaceTitle"><property name="text"><string>Visualisation de la surface</string></property></widget></item>
+       <item><widget class="QWidget" name="surfaceContainer" native="true"><layout class="QVBoxLayout" name="surfacePlaceholderLayout"/></widget></item>
+      </layout>
+     </widget></item>
+    </layout>
+   </widget></item>
+   <item><widget class="QLabel" name="labelFooter">
+    <property name="text"><string>Les tests de symétrie, de bornes et de monotonie sont numériques. La continuité nécessite une démonstration analytique.</string></property>
+    <property name="wordWrap"><bool>true</bool></property><property name="styleSheet"><string notr="true">color: gray;</string></property>
+   </widget></item>
+   <item><widget class="QDialogButtonBox" name="buttonBox"><property name="standardButtons"><set>QDialogButtonBox::Close</set></property></widget></item>
+  </layout>
+ </widget>
+ <resources/><connections/>
+</ui>

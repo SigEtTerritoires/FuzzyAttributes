@@ -1,13 +1,13 @@
 [general]
-name=FuzzyAttributesV2
-description=FR: FuzzyAttributes V2 étend le plugin original en intégrant trois nouveaux modules pour les données raster et catégorielles. Il permet de convertir des attributs numériques, textuels ou des rasters en valeurs floues (degrés d’appartenance entre 0 et 1) selon plusieurs fonctions d’appartenance : linéaire croissante/décroissante, triangulaire, trapézoïdale, sigmoïde (S et Z) et gaussienne. Les nouveaux modules comprennent : Fuzzy Aggregation (agrégation floue d’attributs flous), FuzzyRaster (transformation floue directe de rasters), Raster Aggregation (agrégation floue de rasters) et Classes → Fuzzy (reclassement de rasters catégoriels en valeurs floues). L’interface graphique facilite la configuration, affiche des exemples visuels et propose une aide intégrée multilingue (FR, EN, ES, PT). EN: FuzzyAttributes V2 extends the original plugin with three new modules for raster and categorical data. It converts numeric, textual, or raster attributes into fuzzy membership values (degrees between 0 and 1) using several membership functions: increasing/decreasing linear, triangular, trapezoidal, sigmoid (S and Z), and Gaussian. The new modules include: Fuzzy Aggregation (fuzzy aggregation of attributes), FuzzyRaster (fuzzy transformation of rasters), Raster Aggregation (fuzzy combination of rasters), and Classes → Fuzzy (reclassification of categorical rasters into fuzzy values). The interface provides easy configuration, visual examples, and multilingual help (FR, EN, ES, PT).
-version=2.0.1
-qgisMinimumVersion=4.0
+name=FuzzyAttributes
+description=FR: FuzzyAttributes permet de convertir des attributs numériques, textuels ou des rasters en valeurs floues et de réaliser des agrégations floues. Il comprend quatre modules : Fuzzy Aggregation, FuzzyRaster, Raster Aggregation et Classes → Fuzzy. La version 3.0 enrichit Fuzzy Aggregation avec la préservation des fonctions historiques, de nouvelles fonctions particulières, des variantes triangulées par interpolation de Delaunay, un générateur de fonctions asymétriques et des contrôles analytiques de monotonie. Elle ajoute également un laboratoire de comparaison et de visualisation des agrégateurs. Interface et aide multilingues (FR, EN, ES, PT). EN: FuzzyAttributes converts numeric, text, and raster attributes into fuzzy values and supports fuzzy aggregation. It includes four modules: Fuzzy Aggregation, FuzzyRaster, Raster Aggregation, and Classes → Fuzzy. Version 3.0 enhances Fuzzy Aggregation with preserved legacy operators, new dedicated functions, Delaunay-triangulated variants, an asymmetric-function generator, and analytical monotonicity checks. It also introduces an aggregation laboratory for comparing and visualizing operators. Multilingual interface and help (FR, EN, ES, PT).
+version=3.0.0
+qgisMinimumVersion=3.40
+qgisMaximumVersion=4.99
 requires_qt=5,6
-supportsQt6=True
 author=Atilio FRANCOIS
 email=f2lmyvhnh@mozmail.com
-about=FR: FuzzyAttributes est un plugin QGIS permettant de convertir des attributs numériques, textuels ou des rasters en valeurs floues selon plusieurs fonctions d’appartenance (linéaire, trapézoïdale, triangulaire, sigmoïde, gaussienne). Il inclut quatre modules : Fuzzy Aggregation, FuzzyRaster, Raster Aggregation et Classes → Fuzzy. L’interface graphique offre des exemples visuels, une aide intégrée et la gestion multilingue. EN: FuzzyAttributes is a QGIS plugin for converting numeric, textual, or raster data into fuzzy values using common membership functions. It includes four modules: Fuzzy Aggregation, FuzzyRaster, Raster Aggregation, and Classes → Fuzzy. The interface provides visual previews, built-in help, and multilingual support.
+about=FR: Plugin QGIS de traitement flou des données attributaires et raster. Les outils de fuzzification proposent plusieurs fonctions d’appartenance (linéaire, triangulaire, trapézoïdale, sigmoïde et gaussienne). Les modules Fuzzy Aggregation, FuzzyRaster, Raster Aggregation et Classes → Fuzzy permettent respectivement l’agrégation d’attributs flous, la transformation floue de rasters, l’agrégation de rasters et le reclassement flou de rasters catégoriels. La version 3.0 fait évoluer le module Fuzzy Aggregation : fonctions historiques conservées, six fonctions particulières améliorées, variantes triangulées par Delaunay, génération de fonctions asymétriques à cinq paramètres (avec compatibilité des codes historiques à quatre chiffres), validation analytique de la monotonie et laboratoire de comparaison 2D/3D avec cartes de différences et indicateurs. Les fonctions non monotones sont écartées lors de la validation. Interface et traductions en français, anglais, espagnol et portugais. EN: QGIS plugin for fuzzy processing of attribute and raster data. Membership transformation tools include linear, triangular, trapezoidal, sigmoid, and Gaussian functions. The four modules provide fuzzy attribute aggregation, raster fuzzification, raster aggregation, and fuzzy reclassification of categorical rasters. Version 3.0 enhances Fuzzy Aggregation with preserved legacy operators, six dedicated improved functions, Delaunay-triangulated variants, five-parameter asymmetric-function generation (while retaining compatibility with four-digit legacy codes), analytical monotonicity validation, and a 2D/3D aggregation laboratory with difference maps and diagnostic indicators. Non-monotone functions are rejected by validation. Interface and translations in French, English, Spanish, and Portuguese.
 category=Analysis
 repository=https://github.com/SigEtTerritoires/FuzzyAttributes
 homepage=https://github.com/SigEtTerritoires/FuzzyAttributes
@@ -20,6 +20,18 @@ translate=true
 experimental=False
 
 changelog=
+    [3.0.0] - 2026-12-21
+    - Refonte et fiabilisation du module Fuzzy Aggregation.
+    - Conservation des fonctions historiques pour préserver la compatibilité des projets existants.
+    - Ajout de six fonctions particulières améliorées, distinctes des fonctions historiques.
+    - Ajout de 44 variantes triangulées utilisant une triangulation de Delaunay et une interpolation barycentrique.
+    - Extension du générateur de fonctions asymétriques : nouveau format de codes à cinq chiffres et compatibilité avec les codes historiques à quatre chiffres.
+    - Ajout de contrôles analytiques de monotonie ; les fonctions non monotones sont refusées avant l'agrégation.
+    - Extension des dialogues d'agrégation avec un cinquième critère pour le paramétrage des fonctions asymétriques.
+    - Ajout du Laboratoire des agrégateurs : comparaison des familles de fonctions, visualisations 2D/3D, cartes de différences et indicateurs de diagnostic.
+    - Amélioration de l'analyse de la symétrie, de la monotonie et du comportement des fonctions.
+    - Traductions étendues au laboratoire et aux nouveaux dialogues (FR, EN, ES, PT).
+
     [2.0.1] - 2026-03-10
     [2.0.0] - 2025-10-05
     - Nouvelle architecture modulaire avec quatre modules : Fuzzy Aggregation, FuzzyRaster, Raster Aggregation, Classes → Fuzzy
@@ -40,11 +52,11 @@ changelog=
     - Deux symbologies possibles pour la couche résultante : symbole gradué ou rampe de couleur
     - Ajout d'une rampe above and below
     - Option de définir une des symbologies comme symbologie par défaut (GeoPackage ou PostGIS)
-	
+
     [1.2.0] - 2025-08-31
     - Transformation floue des attributs texte codés
     - Divers correctifs mineurs dans les dialogues
-	
+
     [1.1.0] - 2025-08-26
     - Gestion des données PostGIS comme fichiers source
     - Validation des paramètres numériques des fonctions floues

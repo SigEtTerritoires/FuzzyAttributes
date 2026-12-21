@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>461</width>
-    <height>420</height>
+    <height>465</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -136,6 +136,32 @@
      <property name="text">
       <string>Voir l'historique des transformations</string>
      </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupAggregationMethod">
+     <property name="title">
+      <string>Méthode d’agrégation</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayoutAggregationMethod">
+      <item>
+       <widget class="QRadioButton" name="radioHistorical">
+        <property name="text">
+         <string>Fonctions historiques</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QRadioButton" name="radioImproved">
+        <property name="text">
+         <string>Triangulation / fonctions améliorées</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
     </widget>
    </item>
    <item>

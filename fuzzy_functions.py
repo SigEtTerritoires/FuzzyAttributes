@@ -1,4 +1,4 @@
-# fuzzy_functions.py
+﻿# fuzzy_functions.py
 import math
 
 def fuzzy_442(x, y):
@@ -357,6 +357,26 @@ def fuzzy_211(x, y):
             else:
                 Val = y2
     return Val
+
+def fuzzy_210_new(x, y):
+    """Version expérimentale continue, monotone et symétrique de fuzzy_210.
+
+    Cette fonction conserve les trois points de référence de la fonction 210 :
+    (0, 1) -> 0.5 ; (0.5, 0.5) -> 0.75 ; (0.5, 1) -> 1.
+    Elle est définie sur le carré unité [0, 1]².
+    La fonction historique fuzzy_210 n'est pas modifiée.
+    """
+    x = float(x)
+    y = float(y)
+    if not (math.isfinite(x) and math.isfinite(y)):
+        raise ValueError("Les entrées doivent être des nombres finis.")
+    if not (0.0 <= x <= 1.0 and 0.0 <= y <= 1.0):
+        raise ValueError("Les entrées doivent appartenir à l'intervalle [0, 1].")
+
+    val = (5.0 / 6.0) * (x + y) + (1.0 / 3.0) * x * y \
+          - (1.0 / 3.0) * (x ** 2 + y ** 2)
+    return max(0.0, min(1.0, val))
+
 def fuzzy_210(x, y):
     if x == 0 or y == 0:
         Sigma = 0.5
@@ -520,6 +540,7 @@ agg_functions = {
         "141": fuzzy_141,
         "200": fuzzy_200,
         "210": fuzzy_210,
+        "210_new": fuzzy_210_new,
         "211": fuzzy_211,
         "220": fuzzy_220,
         "221": fuzzy_221,
@@ -552,25 +573,6 @@ agg_functions = {
         "431": fuzzy_431,
         "432": fuzzy_432
     }
-def get_aggregation_function(code):
-    """
-    Retourne une fonction Python à partir d’un code flou (3 ou 4 chiffres).
-    """
-    from .fuzzy_generator import generate_fuzzy_function, generate_asymmetric_function
-
-    code3 = code[:3]
-    code4 = code
-
-    if code4[0] == code4[-1]:  # symétrique
-        if code3 in agg_functions:
-            return agg_functions[code3]
-        else:
-            func, _ = generate_fuzzy_function(code3)
-            return func
-    else:  # asymétrique
-        func, _ = generate_asymmetric_function(code4)
-        return func
-
 
 # --- Générateurs dynamiques ---
 def generate_fuzzy_function(code):
@@ -597,32 +599,464 @@ def generate_fuzzy_function(code):
         "approximation": "v2 * x * y + v3 * |x - y|",
     }
 
+def _delaunay_bowyer_watson(points):
+    """Construit une triangulation de Delaunay 2D (Bowyer-Watson)."""
+
+    pts = list(points)
+
+    if len(pts) < 3 or len(set(pts)) != len(pts):
+        raise ValueError(
+            "La triangulation exige au moins trois points distincts."
+        )
+
+    min_x = min(p[0] for p in pts)
+    max_x = max(p[0] for p in pts)
+    min_y = min(p[1] for p in pts)
+    max_y = max(p[1] for p in pts)
+
+    span = max(max_x - min_x, max_y - min_y)
+
+    if span <= 0:
+        raise ValueError("Les points sont dégénérés.")
+
+    cx = (min_x + max_x) / 2.0
+    cy = (min_y + max_y) / 2.0
+
+    all_points = pts + [
+        (cx - 20.0 * span, cy - 10.0 * span),
+        (cx, cy + 20.0 * span),
+        (cx + 20.0 * span, cy - 10.0 * span),
+    ]
+
+    n = len(pts)
+
+    def orient(a, b, c):
+        return (
+            (b[0] - a[0]) * (c[1] - a[1])
+            - (b[1] - a[1]) * (c[0] - a[0])
+        )
+
+    def incircle(a, b, c, p):
+        ax, ay = a[0] - p[0], a[1] - p[1]
+        bx, by = b[0] - p[0], b[1] - p[1]
+        cx_, cy_ = c[0] - p[0], c[1] - p[1]
+
+        det = (
+            (ax * ax + ay * ay) * (bx * cy_ - by * cx_)
+            - (bx * bx + by * by) * (ax * cy_ - ay * cx_)
+            + (cx_ * cx_ + cy_ * cy_) * (ax * by - ay * bx)
+        )
+
+        return det if orient(a, b, c) > 0 else -det
+
+    triangles = [(n, n + 1, n + 2)]
+    eps = 1e-12 * (span ** 4)
+
+    for point_index in range(n):
+        point = all_points[point_index]
+
+        bad = [
+            tri for tri in triangles
+            if incircle(
+                *(all_points[k] for k in tri), point
+            ) >= -eps
+        ]
+
+        edge_counts = {}
+
+        for tri in bad:
+            for edge in (
+                (tri[0], tri[1]),
+                (tri[1], tri[2]),
+                (tri[2], tri[0])
+            ):
+                key = tuple(sorted(edge))
+                edge_counts[key] = edge_counts.get(key, 0) + 1
+
+        bad_set = set(bad)
+        triangles = [
+            tri for tri in triangles if tri not in bad_set
+        ]
+
+        for (u, v), count in edge_counts.items():
+            if count == 1:
+                tri = (u, v, point_index)
+                area2 = orient(
+                    *(all_points[k] for k in tri)
+                )
+
+                if abs(area2) > 1e-14 * span * span:
+                    triangles.append(
+                        tri if area2 > 0 else (v, u, point_index)
+                    )
+
+    result = [
+        tri for tri in triangles
+        if all(index < n for index in tri)
+    ]
+
+    if not result:
+        raise ValueError(
+            "Échec de construction de la triangulation de Delaunay."
+        )
+
+    return result
+
+
+
 
 def generate_asymmetric_function(code):
-    vals = {"0": 1.0, "1": 0.75, "2": 0.5, "3": 0.25, "4": 0.0}
+    """
+    Génère une fonction asymétrique.
 
-    vA1B0 = vals[code[0]]
-    vA05B05 = vals[code[1]]
-    vA05B1 = vals[code[2]]
-    vA0B1 = vals[code[3]]
+    Code à 4 chiffres : formule historique conservée.
+    Code à 5 chiffres : interpolation triangulée Delaunay
+    avec validation analytique de monotonie.
+
+    Ordre des cinq chiffres :
+        c1 = F(0,1)
+        c2 = F(0.5,0.5)
+        c3 = F(0.5,1)
+        c4 = F(1,0)
+        c5 = F(1,0.5)
+    """
+
+    import math
+
+    vals = {
+        "0": 1.0,
+        "1": 0.75,
+        "2": 0.5,
+        "3": 0.25,
+        "4": 0.0
+    }
+
+    # --------------------------------------------------
+    # VALIDATION DU CODE
+    # --------------------------------------------------
+
+    if not isinstance(code, str) or any(c not in vals for c in code):
+        raise ValueError(
+            "Le code doit contenir uniquement les chiffres 0 à 4."
+        )
+
+    if len(code) not in (4, 5):
+        raise ValueError(
+            "Le code doit contenir 4 ou 5 chiffres."
+        )
+
+    # --------------------------------------------------
+    # FORMAT HISTORIQUE : 4 CHIFFRES
+    # --------------------------------------------------
+
+    if len(code) == 4:
+
+        vA1B0 = vals[code[0]]
+        vA05B05 = vals[code[1]]
+        vA05B1 = vals[code[2]]
+        vA0B1 = vals[code[3]]
+
+        def legacy_fuzzy_func(x, y):
+
+            if x == 1 and y == 0:
+                return vA1B0
+
+            elif x == 0.5 and y == 0.5:
+                return vA05B05
+
+            elif x == 0.5 and y == 1:
+                return vA05B1
+
+            elif x == 0 and y == 1:
+                return vA0B1
+
+            value = (
+                vA05B05 * x * y
+                + vA05B1 * x * abs(x - y)
+                + vA0B1 * (1 - x) * y
+            )
+
+            return max(0.0, min(1.0, value))
+
+        return legacy_fuzzy_func, {
+            "type": "asymétrique historique (code à 4 chiffres)",
+            "code": code,
+            "triangles": None,
+            "points_clés": {
+                "(1,0)": vA1B0,
+                "(0.5,0.5)": vA05B05,
+                "(0.5,1)": vA05B1,
+                "(0,1)": vA0B1
+            },
+            "compatibilite": "Formule historique conservée."
+        }
+
+    # --------------------------------------------------
+    # NOUVEAU FORMAT : 5 CHIFFRES
+    # --------------------------------------------------
+
+    v1, v2, v3, v4, v5 = (
+        vals[char] for char in code
+    )
+
+    points = [
+        (0.0, 0.0),
+        (0.0, 1.0),
+        (0.5, 0.5),
+        (0.5, 1.0),
+        (1.0, 0.0),
+        (1.0, 0.5),
+        (1.0, 1.0)
+    ]
+
+    values = {
+        (0.0, 0.0): 0.0,
+        (0.0, 1.0): v1,
+        (0.5, 0.5): v2,
+        (0.5, 1.0): v3,
+        (1.0, 0.0): v4,
+        (1.0, 0.5): v5,
+        (1.0, 1.0): 1.0
+    }
+
+    # --------------------------------------------------
+    # TRIANGULATION DELAUNAY
+    # --------------------------------------------------
+
+    index_triangles = _delaunay_bowyer_watson(points)
+
+    triangles = [
+        tuple(points[index] for index in triangle)
+        for triangle in index_triangles
+    ]
+
+    # --------------------------------------------------
+    # VALIDATION ANALYTIQUE DE LA MONOTONIE
+    # --------------------------------------------------
+
+    violations = []
+    tolerance_mono = 1e-10
+
+    for i, (a, b, c) in enumerate(triangles):
+
+        ax, ay = a
+        bx, by = b
+        cx, cy = c
+
+        fa = values[a]
+        fb = values[b]
+        fc = values[c]
+
+        det = (
+            (bx - ax) * (cy - ay)
+            - (cx - ax) * (by - ay)
+        )
+
+        if abs(det) < 1e-15:
+            raise ValueError(
+                f"Triangle {i + 1} dégénéré."
+            )
+
+        dF_dA = (
+            (fb - fa) * (cy - ay)
+            - (fc - fa) * (by - ay)
+        ) / det
+
+        dF_dB = (
+            (bx - ax) * (fc - fa)
+            - (cx - ax) * (fb - fa)
+        ) / det
+
+        if dF_dA < -tolerance_mono:
+            violations.append(
+                f"Triangle {i + 1}: dF/dA = {dF_dA:.6f}"
+            )
+
+        if dF_dB < -tolerance_mono:
+            violations.append(
+                f"Triangle {i + 1}: dF/dB = {dF_dB:.6f}"
+            )
+
+    if violations:
+        raise ValueError(
+            "Fonction non monotone.\n\n"
+            + "\n".join(violations)
+        )
+
+    # --------------------------------------------------
+    # VALIDATION ANALYTIQUE DE MONOTONIE
+    # --------------------------------------------------
+
+    tolerance = 1e-10
+    violations = []
+    derivatives = []
+
+    for i, (a, b, c) in enumerate(triangles, start=1):
+
+        ax, ay = a
+        bx, by = b
+        cx, cy = c
+
+        va = values[a]
+        vb = values[b]
+        vc = values[c]
+
+        determinant = (
+            (bx - ax) * (cy - ay)
+            - (cx - ax) * (by - ay)
+        )
+
+        if abs(determinant) <= 1e-15:
+            raise ValueError(
+                f"Triangle {i} dégénéré dans le code {code}."
+            )
+
+        # Dérivée partielle selon A (x)
+
+        df_da = (
+            (vb - va) * (cy - ay)
+            - (vc - va) * (by - ay)
+        ) / determinant
+
+        # Dérivée partielle selon B (y)
+
+        df_db = (
+            (bx - ax) * (vc - va)
+            - (cx - ax) * (vb - va)
+        ) / determinant
+
+        derivatives.append({
+            "triangle": i,
+            "dF_dA": df_da,
+            "dF_dB": df_db
+        })
+
+        if df_da < -tolerance:
+            violations.append(
+                f"Triangle {i}: dF/dA = {df_da:.8f}"
+            )
+
+        if df_db < -tolerance:
+            violations.append(
+                f"Triangle {i}: dF/dB = {df_db:.8f}"
+            )
+
+    # --------------------------------------------------
+    # REFUS DES FONCTIONS NON MONOTONES
+    # --------------------------------------------------
+
+    if violations:
+
+        details = "\n".join(violations)
+
+        raise ValueError(
+            f"Code asymétrique refusé : {code}\n"
+            f"La fonction générée n'est pas monotone.\n"
+            f"Violations détectées :\n{details}"
+        )
+
+    # --------------------------------------------------
+    # FONCTION D'INTERPOLATION
+    # --------------------------------------------------
 
     def fuzzy_func(x, y):
-        if x == 1 and y == 0:
-            return vA1B0
-        elif x == 0.5 and y == 0.5:
-            return vA05B05
-        elif x == 0.5 and y == 1:
-            return vA05B1
-        elif x == 0 and y == 1:
-            return vA0B1
-        val = vA05B05 * x * y + vA05B1 * x * abs(x - y) + vA0B1 * (1 - x) * y
-        return max(0, min(1, val))
+
+        x = float(x)
+        y = float(y)
+
+        if not (math.isfinite(x) and math.isfinite(y)):
+            raise ValueError(
+                "Les coordonnées doivent être finies."
+            )
+
+        tol = 1e-12
+
+        if (
+            x < -tol or x > 1.0 + tol
+            or y < -tol or y > 1.0 + tol
+        ):
+            raise ValueError(
+                "Le point doit appartenir au carré unité [0,1]²."
+            )
+
+        x = min(1.0, max(0.0, x))
+        y = min(1.0, max(0.0, y))
+
+        # Respect exact des ancres
+
+        for point, value in values.items():
+
+            if (
+                abs(x - point[0]) <= tol
+                and abs(y - point[1]) <= tol
+            ):
+                return value
+
+        # Recherche du triangle contenant le point
+
+        for a, b, c in triangles:
+
+            ax, ay = a
+            bx, by = b
+            cx, cy = c
+
+            determinant = (
+                (by - cy) * (ax - cx)
+                + (cx - bx) * (ay - cy)
+            )
+
+            if abs(determinant) <= 1e-15:
+                continue
+
+            wa = (
+                (by - cy) * (x - cx)
+                + (cx - bx) * (y - cy)
+            ) / determinant
+
+            wb = (
+                (cy - ay) * (x - cx)
+                + (ax - cx) * (y - cy)
+            ) / determinant
+
+            wc = 1.0 - wa - wb
+
+            if min(wa, wb, wc) >= -tol:
+
+                result = (
+                    wa * values[a]
+                    + wb * values[b]
+                    + wc * values[c]
+                )
+
+                return max(0.0, min(1.0, result))
+
+        raise ValueError(
+            "Aucun triangle ne couvre le point demandé."
+        )
+
+    # --------------------------------------------------
+    # INFORMATIONS DE LA FONCTION
+    # --------------------------------------------------
 
     return fuzzy_func, {
-        "type": "asymétrique générée",
+        "type": "asymétrique triangulée (code à 5 chiffres)",
         "code": code,
-        "points_clés": {"(1,0)": vA1B0, "(0.5,0.5)": vA05B05, "(0.5,1)": vA05B1, "(0,1)": vA0B1},
-        "approximation": "vA05B05 * x * y + vA05B1 * x * |x - y| + vA0B1 * (1 - x) * y",
+        "domaine": "[0,1]²",
+        "algorithme": "Interpolation barycentrique linéaire sur Delaunay",
+        "triangles": len(triangles),
+        "points_clés": {
+            "(0,1)": v1,
+            "(0.5,0.5)": v2,
+            "(0.5,1)": v3,
+            "(1,0)": v4,
+            "(1,0.5)": v5,
+            "(0,0)": 0.0,
+            "(1,1)": 1.0
+        },
+        "continuite": "Continue sur le carré unité",
+        "monotonie": True,
+        "derivatives": derivatives,
+        "bornes": "[0,1] garanties par interpolation convexe"
     }
 
 # --- Sélecteur générique ---
