@@ -1568,12 +1568,12 @@ Los operadores son simétricos: intercambiar A y B no cambia el resultado. Los c
         <translation>Diferencia absoluta media</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="1027"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1029"/>
         <source>{0} comparé à {1} — grille de 41 × 41 points.</source>
         <translation>{0} comparado con {1} — cuadrícula de 41 × 41 puntos.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="1030"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1032"/>
         <source>Comparaison impossible : {0}</source>
         <translation>Comparación imposible: {0}</translation>
     </message>

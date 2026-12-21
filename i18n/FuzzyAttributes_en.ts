@@ -5,59 +5,59 @@
     <name></name>
     <message>
         <source>Préparation Agrégation Raster</source>
-        <translation type="vanished">Raster Aggregation Preparation</translation>
+        <translation >Raster Aggregation Preparation</translation>
     </message>
     <message>
         <source>Nom raster de sortie :</source>
-        <translation type="vanished">Output raster name:</translation>
+        <translation >Output raster name:</translation>
     </message>
     <message>
         <source>Aggregation_Result</source>
-        <translation type="vanished">Aggregation_Result</translation>
+        <translation >Aggregation_Result</translation>
     </message>
     <message>
         <source>Dossier de sortie :</source>
-        <translation type="vanished">Output directory:</translation>
+        <translation >Output directory:</translation>
     </message>
     <message>
         <source>Parcourir...</source>
-        <translation type="vanished">Browse...</translation>
+        <translation >Browse...</translation>
     </message>
     <message>
         <source>Étendue spatiale</source>
-        <translation type="vanished">Spatial extent</translation>
+        <translation >Spatial extent</translation>
     </message>
     <message>
         <source>Intersection (zone commune)</source>
-        <translation type="vanished">Intersection (common area)</translation>
+        <translation >Intersection (common area)</translation>
     </message>
     <message>
         <source>Union (couvrir toute la zone)</source>
-        <translation type="vanished">Union (cover the entire area)</translation>
+        <translation >Union (cover the entire area)</translation>
     </message>
     <message>
         <source>Méthode de rééchantillonnage :</source>
-        <translation type="vanished">Resampling method:</translation>
+        <translation >Resampling method:</translation>
     </message>
     <message>
         <source>Définir la fonction d&apos;agrégation...</source>
-        <translation type="vanished">Define the aggregation function...</translation>
+        <translation >Define the aggregation function...</translation>
     </message>
     <message>
         <source>Aucune fonction définie</source>
-        <translation type="vanished">No defined function</translation>
+        <translation >No defined function</translation>
     </message>
     <message>
         <source>Aide</source>
-        <translation type="vanished">Help</translation>
+        <translation >Help</translation>
     </message>
     <message>
         <source>Annuler</source>
-        <translation type="vanished">Exit</translation>
+        <translation >Exit</translation>
     </message>
     <message>
         <source>Aide - Agrégation raster</source>
-        <translation type="vanished">Help - Raster aggregation</translation>
+        <translation >Help - Raster aggregation</translation>
     </message>
     <message>
         <source>Ce module permet d&apos;agréger deux rasters avec une fonction floue.
@@ -71,7 +71,7 @@
 4. Lancez l&apos;agrégation.
 
 Le résultat est un raster GeoTIFF enregistré dans le dossier choisi.</source>
-        <translation type="vanished">This module allows you to aggregate two rasters using a fuzzy function.
+        <translation >This module allows you to aggregate two rasters using a fuzzy function.
 
 Steps:
 1. Select Raster 1 and Raster 2.
@@ -85,13 +85,13 @@ The result is a GeoTIFF raster saved in the selected folder.</translation>
     </message>
     <message>
         <source>Choisir dossier de sortie</source>
-        <translation type="vanished">Select output folder</translation>
+        <translation >Select output folder</translation>
     </message>
     <message>
         <source>Fonction manquante</source>
         <comment>Veuillez définir une fonction d’agrégation avant de continuer.</comment>
         <translatorcomment>Please define an aggregate function before continuing.</translatorcomment>
-        <translation type="vanished">Missing function</translation>
+        <translation >Missing function</translation>
     </message>
     <message>
         <source>Vérification de la combinaison</source>
@@ -100,81 +100,81 @@ The result is a GeoTIFF raster saved in the selected folder.</translation>
 {details}
 
 Voulez-vous continuer ?</comment>
-        <translation type="vanished">Verification of the combination</translation>
+        <translation >Verification of the combination</translation>
     </message>
     <message>
         <source>Erreur</source>
         <comment>Impossible de construire la fonction d’agrégation.
 
 {e}</comment>
-        <translation type="vanished">Error</translation>
+        <translation >Error</translation>
     </message>
 </context>
 <context>
     <name>AggregationFunctionDialog</name>
     <message>
         <source>Définir la fonction d&apos;agrégation</source>
-        <translation type="vanished">Define the aggregation function</translation>
+        <translation >Define the aggregation function</translation>
     </message>
     <message>
         <source>Critère 1</source>
-        <translation type="vanished">Criterion 1</translation>
+        <translation >Criterion 1</translation>
     </message>
     <message>
         <source>Très bon</source>
-        <translation type="vanished">Very good</translation>
+        <translation >Very good</translation>
     </message>
     <message>
         <source>Bon</source>
-        <translation type="vanished">Good</translation>
+        <translation >Good</translation>
     </message>
     <message>
         <source>Moyen</source>
-        <translation type="vanished">Average</translation>
+        <translation >Average</translation>
     </message>
     <message>
         <source>Médiocre</source>
-        <translation type="vanished">Poor</translation>
+        <translation >Poor</translation>
     </message>
     <message>
         <source>Très mauvais</source>
-        <translation type="vanished">Very poor</translation>
+        <translation >Very poor</translation>
     </message>
     <message>
         <source>Critère 2</source>
-        <translation type="vanished">Criterion 2</translation>
+        <translation >Criterion 2</translation>
     </message>
     <message>
         <source>Critère 3</source>
-        <translation type="vanished">Criterion 3</translation>
+        <translation >Criterion 3</translation>
     </message>
     <message>
         <source>Critère 1 : si le critère &apos;{0}&apos; est Très mauvais et le critère &apos;{1}&apos; est Très bon, le résultat doit être :</source>
-        <translation type="vanished">Criterion 1: if criterion ‘{0}’ is Very Bad and criterion ‘{1}’ is Very Good, the result must be :</translation>
+        <translation >Criterion 1: if criterion ‘{0}’ is Very Bad and criterion ‘{1}’ is Very Good, the result must be :</translation>
     </message>
     <message>
         <source>Critère 2 : si le critère &apos;{0}&apos; est Moyen et le critère &apos;{1}&apos; est Moyen, le résultat doit être :</source>
-        <translation type="vanished">Criterion 2: if criterion ‘{0}’ is Medium and criterion ‘{1}’ is Medium, the result must be :</translation>
+        <translation >Criterion 2: if criterion ‘{0}’ is Medium and criterion ‘{1}’ is Medium, the result must be :</translation>
     </message>
     <message>
         <source>Critère 3 : si le critère &apos;{0}&apos; est Moyen et le critère &apos;{1}&apos; est Très bon, le résultat doit être :</source>
-        <translation type="vanished">Criterion 3: if criterion ‘{0}’ is Average and criterion ‘{1}’ is Very good, the result must be :</translation>
+        <translation >Criterion 3: if criterion ‘{0}’ is Average and criterion ‘{1}’ is Very good, the result must be :</translation>
     </message>
     <message>
         <source>Critère 4 : si le critère &apos;{0}&apos; est Très bon et le critère &apos;{1}&apos; est Très mauvais, le résultat doit être :</source>
-        <translation type="vanished">Criterion 4: if criterion ‘{0}’ is Very Good and criterion ‘{1}’ is Very Bad, the result must be :</translation>
+        <translation >Criterion 4: if criterion ‘{0}’ is Very Good and criterion ‘{1}’ is Very Bad, the result must be :</translation>
     </message>
     <message>
         <source>Test de symétrie des réponses</source>
-        <translation type="vanished">Response symmetry test</translation>
+        <translation >Response symmetry test</translation>
     </message>
     <message>
         <source>Critère 4</source>
-        <translation type="vanished">Criterion 4</translation>
+        <translation >Criterion 4</translation>
     </message>
     <message>
         <source>Vérifier la symétrie</source>
-        <translation type="vanished">Check symmetry</translation>
+        <translation >Check symmetry</translation>
     </message>
     <message>
         <location filename="../aggregation_function_dialog.py" line="127"/>
@@ -231,71 +231,71 @@ Voulez-vous continuer ?</comment>
     <name>FuzzyAggregateDialog</name>
     <message>
         <source>Fuzzy Aggregate</source>
-        <translation type="vanished">Fuzzy Aggregate</translation>
+        <translation >Fuzzy Aggregate</translation>
     </message>
     <message>
         <source>Couche 1</source>
-        <translation type="vanished">Layer 1</translation>
+        <translation >Layer 1</translation>
     </message>
     <message>
         <source>Champ flou 1</source>
-        <translation type="vanished">Fuzzy field 1</translation>
+        <translation >Fuzzy field 1</translation>
     </message>
     <message>
         <source>Couche 2</source>
-        <translation type="vanished">Layer 2</translation>
+        <translation >Layer 2</translation>
     </message>
     <message>
         <source>Champ flou 2</source>
-        <translation type="vanished">Fuzzy field 2</translation>
+        <translation >Fuzzy field 2</translation>
     </message>
     <message>
         <source>Type d’opération spatiale</source>
-        <translation type="vanished">Type of spatial operation</translation>
+        <translation >Type of spatial operation</translation>
     </message>
     <message>
         <source>Intersection</source>
-        <translation type="vanished">Intersection</translation>
+        <translation >Intersection</translation>
     </message>
     <message>
         <source>Union</source>
-        <translation type="vanished">Union</translation>
+        <translation >Union</translation>
     </message>
     <message>
         <source>Nom de la couche résultat (ajout de _agg à la fin automatique)</source>
-        <translation type="vanished">Name of result layer (_agg automatically added at end)</translation>
+        <translation >Name of result layer (_agg automatically added at end)</translation>
     </message>
     <message>
         <source>Symbologie de la couche résultante</source>
-        <translation type="vanished">Symbology of the resulting layer</translation>
+        <translation >Symbology of the resulting layer</translation>
     </message>
     <message>
         <source>Symbole gradué</source>
-        <translation type="vanished">Graduated symbol</translation>
+        <translation >Graduated symbol</translation>
     </message>
     <message>
         <source>Rampe de couleur (moyenne ± écart-type)</source>
-        <translation type="vanished">Color ramp (mean ± standard deviation)</translation>
+        <translation >Color ramp (mean ± standard deviation)</translation>
     </message>
     <message>
         <source>Sauvegarder comme symbologie par défaut</source>
-        <translation type="vanished">Save as default symbology</translation>
+        <translation >Save as default symbology</translation>
     </message>
     <message>
         <source>Définir la fonction</source>
-        <translation type="vanished">Define function</translation>
+        <translation >Define function</translation>
     </message>
     <message>
         <source>Code : </source>
-        <translation type="vanished">Code : </translation>
+        <translation >Code : </translation>
     </message>
     <message>
         <source>Le chemin GPKG doit se terminer par .gpkg</source>
-        <translation type="vanished">The GPKG path must end with .gpkg</translation>
+        <translation >The GPKG path must end with .gpkg</translation>
     </message>
     <message>
         <source>Le résultat du traitement est inattendu</source>
-        <translation type="vanished">Treatment results are unexpected</translation>
+        <translation >Treatment results are unexpected</translation>
     </message>
     <message>
         <location filename="../fuzzyaggregate_dialog.py" line="578"/>
@@ -408,7 +408,7 @@ Please add one to use this plugin.</translation>
     </message>
     <message>
         <source>La table metafuzzy n’a pas pu être chargée.</source>
-        <translation type="vanished">The metafuzzy table could not be loaded.</translation>
+        <translation >The metafuzzy table could not be loaded.</translation>
     </message>
     <message>
         <location filename="../fuzzyaggregate_dialog.py" line="1799"/>
@@ -423,7 +423,7 @@ Please add one to use this plugin.</translation>
     </message>
     <message>
         <source>Aucune table &apos;metafuzzy&apos; trouvée dans le GeoPackage.</source>
-        <translation type="vanished">No ‘metafuzzy’ table found in GeoPackage.</translation>
+        <translation >No ‘metafuzzy’ table found in GeoPackage.</translation>
     </message>
     <message>
         <location filename="../fuzzyaggregate_dialog.py" line="1855"/>
@@ -436,17 +436,17 @@ Please add one to use this plugin.</translation>
     </message>
     <message>
         <source>Aucune couche GeoPackage</source>
-        <translation type="vanished">No GeoPackage layer</translation>
+        <translation >No GeoPackage layer</translation>
     </message>
     <message>
         <source>Aucune couche vectorielle provenant d’un fichier .gpkg n’est chargée dans le projet.
 Veuillez en ajouter une pour utiliser ce plugin.</source>
-        <translation type="vanished">No vector layer from a .gpkg file is loaded in the project.
+        <translation >No vector layer from a .gpkg file is loaded in the project.
 Please add one to use this plugin.</translation>
     </message>
     <message>
         <source>Voir l&apos;historique des transformations</source>
-        <translation type="vanished">View transformation history</translation>
+        <translation >View transformation history</translation>
     </message>
     <message>
         <location filename="../fuzzyaggregate_dialog.py" line="924"/>
@@ -581,8 +581,8 @@ Do you want to proceed anyway?</translation>
 <context>
     <name>FuzzyAttributesDialog</name>
     <message>
-        <source>Transformation floue d&apos;attributs</source>
-        <translation type="vanished">Fuzzy attribute transformation</translation>
+        <source>Transformation floue des attributs</source>
+        <translation >Fuzzy attribute transformation</translation>
     </message>
     <message>
         <location filename="../fuzzyraster.ui" line="24"/>
@@ -591,7 +591,7 @@ Do you want to proceed anyway?</translation>
     </message>
     <message>
         <source>Afficher les statistiques du champ</source>
-        <translation type="vanished">Display field statistics</translation>
+        <translation >Display field statistics</translation>
     </message>
     <message>
         <location filename="../fuzzyraster.ui" line="14"/>
@@ -630,17 +630,17 @@ Do you want to proceed anyway?</translation>
     </message>
     <message>
         <source>Aucune couche GeoPackage</source>
-        <translation type="vanished">No GeoPackage layer</translation>
+        <translation >No GeoPackage layer</translation>
     </message>
     <message>
         <source>Aucune couche vectorielle provenant d’un fichier .gpkg n’est chargée dans le projet.
 Veuillez en ajouter une pour utiliser ce plugin.</source>
-        <translation type="vanished">No vector layer from a .gpkg file is loaded in the project.
+        <translation >No vector layer from a .gpkg file is loaded in the project.
 Please add one to use this plugin.</translation>
     </message>
     <message>
         <source>Seules les couches provenant de fichiers GeoPackage (.gpkg) sont affichées.</source>
-        <translation type="vanished">Only layers from GeoPackage (.gpkg) files are displayed.</translation>
+        <translation >Only layers from GeoPackage (.gpkg) files are displayed.</translation>
     </message>
     <message>
         <location filename="../fuzzyattributes_dialog.py" line="58"/>
@@ -839,7 +839,7 @@ Please add one to use this plugin.</translation>
     </message>
     <message>
         <source>La table metafuzzy n’a pas pu être chargée.</source>
-        <translation type="vanished">The metafuzzy table could not be loaded.</translation>
+        <translation >The metafuzzy table could not be loaded.</translation>
     </message>
     <message>
         <location filename="../fuzzyattributes_dialog.py" line="450"/>
@@ -855,7 +855,7 @@ Please add one to use this plugin.</translation>
     </message>
     <message>
         <source>Aucune table &apos;metafuzzy&apos; trouvée dans le GeoPackage.</source>
-        <translation type="vanished">No ‘metafuzzy’ table found in GeoPackage.</translation>
+        <translation >No ‘metafuzzy’ table found in GeoPackage.</translation>
     </message>
     <message>
         <location filename="../fuzzyattributes_dialog.py" line="505"/>
@@ -864,11 +864,11 @@ Please add one to use this plugin.</translation>
     </message>
     <message>
         <source>Les métadonnées ne peuvent être stockées que dans un fichier .gpkg.</source>
-        <translation type="vanished">Metadata can only be stored in a .gpkg file.</translation>
+        <translation >Metadata can only be stored in a .gpkg file.</translation>
     </message>
     <message>
         <source>Impossible de créer la table metafuzzy dans le GeoPackage.</source>
-        <translation type="vanished">Unable to create metafuzzy table in GeoPackage.</translation>
+        <translation >Unable to create metafuzzy table in GeoPackage.</translation>
     </message>
     <message>
         <location filename="../fuzzyattributes_dialog.py" line="588"/>
@@ -1653,12 +1653,12 @@ The operators are symmetric: swapping A and B does not change the result. The co
         <translation>Mean absolute difference</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="1027"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1029"/>
         <source>{0} comparé à {1} — grille de 41 × 41 points.</source>
         <translation>{0} compared with {1} — 41 × 41 point grid.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="1030"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1032"/>
         <source>Comparaison impossible : {0}</source>
         <translation>Comparison impossible: {0}</translation>
     </message>
@@ -1751,16 +1751,16 @@ The operators are symmetric: swapping A and B does not change the result. The co
     <message>
         <source>Moyenne : {stats.mean}
 </source>
-        <translation type="vanished">Mean : {stats.mean}\n</translation>
+        <translation >Mean : {stats.mean}\n</translation>
     </message>
     <message>
         <source>Écart-type : {stats.stdDev}</source>
-        <translation type="vanished">Standard deviation : {stats.stdDev}</translation>
+        <translation >Standard deviation : {stats.stdDev}</translation>
     </message>
     <message numerus="yes">
         <source>linear_incExemple : a=200, b=1500</source>
         <comment>linear_decExemple : a=1500, b=200</comment>
-        <translation type="vanished">
+        <translation >
             <numerusform>linear_incExemple : a=200, b=1500</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -1793,7 +1793,7 @@ The operators are symmetric: swapping A and B does not change the result. The co
 
 Voulez-vous l’écraser ?</comment>
         <translatorcomment>The file {out_path} already exists. Do you want to overwrite it?</translatorcomment>
-        <translation type="vanished">Existing file</translation>
+        <translation >Existing file</translation>
     </message>
     <message>
         <location filename="../fuzzyraster_dialog.py" line="258"/>
@@ -1910,7 +1910,7 @@ Do you want to overwrite it?</translation>
         <source>Info</source>
         <comment>Aucun fichier de métadonnées trouvé pour {base}</comment>
         <translatorcomment>No metadata file found for {base}</translatorcomment>
-        <translation type="vanished">Info</translation>
+        <translation >Info</translation>
     </message>
 </context>
 <context>
@@ -2138,11 +2138,11 @@ Please select the correct field or another file.</translation>
     <name>RasterAggregationDialog</name>
     <message>
         <source>Règle 1 violée : R3 (A=0,5 ; B=1) doit être &gt;= max(R1, R2).</source>
-        <translation type="vanished">Rule 1 violated: R3 (A=0.5; B=1) must be &gt;= max(R1, R2).</translation>
+        <translation >Rule 1 violated: R3 (A=0.5; B=1) must be &gt;= max(R1, R2).</translation>
     </message>
     <message>
         <source>Règle 2 violée : R3 (A=0,5 ; B=1) doit être &gt;= 0,5.</source>
-        <translation type="vanished">Rule 2 violated : R3 (A=0,5 ; B=1)  must be  &gt;= 0,5.</translation>
+        <translation >Rule 2 violated : R3 (A=0,5 ; B=1)  must be  &gt;= 0,5.</translation>
     </message>
     <message>
         <location filename="../fuzzyaggregation_raster_dialog.py" line="20"/>
@@ -2289,7 +2289,7 @@ Do you want to continue?</translation>
     <message>
         <source>Fonction manquante</source>
         <comment>Veuillez définir une fonction d’agrégation avant de continuer.</comment>
-        <translation type="vanished">Missing function</translation>
+        <translation >Missing function</translation>
     </message>
     <message>
         <source>Vérification de la combinaison</source>
@@ -2298,14 +2298,14 @@ Do you want to continue?</translation>
 {details}
 
 Voulez-vous continuer ?</comment>
-        <translation type="vanished">Verification of the combination</translation>
+        <translation >Verification of the combination</translation>
     </message>
     <message>
         <source>Erreur</source>
         <comment>Impossible de construire la fonction d’agrégation.
 
 {e}</comment>
-        <translation type="vanished">Error</translation>
+        <translation >Error</translation>
     </message>
 </context>
 <context>

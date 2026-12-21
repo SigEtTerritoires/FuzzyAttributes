@@ -1657,12 +1657,12 @@ Les opérateurs sont symétriques : inverser A et B ne change pas le résultat. 
         <translation>Écart absolu moyen</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="1027"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1029"/>
         <source>{0} comparé à {1} — grille de 41 × 41 points.</source>
         <translation>{0} comparé à {1} — grille de 41 × 41 points.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="1030"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1032"/>
         <source>Comparaison impossible : {0}</source>
         <translation>Comparaison impossible : {0}</translation>
     </message>
