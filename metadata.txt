@@ -1,7 +1,7 @@
 [general]
 name=FuzzyAttributes
 description=FR: FuzzyAttributes permet de convertir des attributs numériques, textuels ou des rasters en valeurs floues et de réaliser des agrégations floues. Il comprend quatre modules : Fuzzy Aggregation, FuzzyRaster, Raster Aggregation et Classes → Fuzzy. La version 3.0 enrichit Fuzzy Aggregation avec la préservation des fonctions historiques, de nouvelles fonctions particulières, des variantes triangulées par interpolation de Delaunay, un générateur de fonctions asymétriques et des contrôles analytiques de monotonie. Elle ajoute également un laboratoire de comparaison et de visualisation des agrégateurs. Interface et aide multilingues (FR, EN, ES, PT). EN: FuzzyAttributes converts numeric, text, and raster attributes into fuzzy values and supports fuzzy aggregation. It includes four modules: Fuzzy Aggregation, FuzzyRaster, Raster Aggregation, and Classes → Fuzzy. Version 3.0 enhances Fuzzy Aggregation with preserved legacy operators, new dedicated functions, Delaunay-triangulated variants, an asymmetric-function generator, and analytical monotonicity checks. It also introduces an aggregation laboratory for comparing and visualizing operators. Multilingual interface and help (FR, EN, ES, PT).
-version=3.0.0
+version=3.0.2
 qgisMinimumVersion=3.40
 qgisMaximumVersion=4.99
 requires_qt=5,6
