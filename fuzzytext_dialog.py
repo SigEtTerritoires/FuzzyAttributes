@@ -33,6 +33,12 @@ from qgis.PyQt.QtWidgets import QInputDialog
 
 
 
+def _sqlite_identifier(name):
+    """Quote un identifiant SQLite (table/colonne), jamais une valeur."""
+    return '"' + str(name).replace('"', '""') + '"'
+
+
+
 FORM_CLASS, _ = uic.loadUiType(os.path.join(
     os.path.dirname(__file__), 'fuzzytext_dialog.ui'
 ))
@@ -245,8 +251,12 @@ class FuzzyTextDialog(QDialog, FORM_CLASS):
 
                 conn = psycopg2.connect(conninfo)
                 cur = conn.cursor()
-                sql = f'SELECT DISTINCT "{field_name}" FROM "{schema}"."{table}" WHERE "{field_name}" IS NOT NULL'
-                cur.execute(sql)
+                from psycopg2 import sql as pgsql
+                query = pgsql.SQL("SELECT DISTINCT {} FROM {}.{} WHERE {} IS NOT NULL").format(
+                    pgsql.Identifier(field_name), pgsql.Identifier(schema),
+                    pgsql.Identifier(table), pgsql.Identifier(field_name)
+                )
+                cur.execute(query)
                 for row in cur.fetchall():
                     unique_values.add(str(row[0]))
                 cur.close()
@@ -327,8 +337,12 @@ class FuzzyTextDialog(QDialog, FORM_CLASS):
 
                 conn = psycopg2.connect(conninfo)
                 cur = conn.cursor()
-                sql = f'SELECT DISTINCT "{field_name}" FROM "{schema}"."{table}" WHERE "{field_name}" IS NOT NULL'
-                cur.execute(sql)
+                from psycopg2 import sql as pgsql
+                query = pgsql.SQL("SELECT DISTINCT {} FROM {}.{} WHERE {} IS NOT NULL").format(
+                    pgsql.Identifier(field_name), pgsql.Identifier(schema),
+                    pgsql.Identifier(table), pgsql.Identifier(field_name)
+                )
+                cur.execute(query)
                 for row in cur.fetchall():
                     if row[0] is not None:
                         unique_values.add(str(row[0]))
@@ -648,8 +662,9 @@ class FuzzyTextDialog(QDialog, FORM_CLASS):
             path = self.current_layer.source().split("|")[0]
             conn = sqlite3.connect(path)
             cur = conn.cursor()
-            cur.execute(f'CREATE TABLE IF NOT EXISTS "{fuzzy_table}" (valeur TEXT PRIMARY KEY, fuzzy REAL)')
-            cur.execute(f'DELETE FROM "{fuzzy_table}"')
+            qtable = _sqlite_identifier(fuzzy_table)
+            cur.execute(f'CREATE TABLE IF NOT EXISTS {qtable} (valeur TEXT PRIMARY KEY, fuzzy REAL)')  # nosec B608 - qtable is quoted by _sqlite_identifier
+            cur.execute(f'DELETE FROM {qtable}')  # nosec B608 - qtable is quoted by _sqlite_identifier
 
             for row in range(self.tableMapping.rowCount()):
                 val_item = self.tableMapping.item(row, 0)
@@ -657,7 +672,7 @@ class FuzzyTextDialog(QDialog, FORM_CLASS):
                 val = val_item.text() if val_item else None
                 fuzzy = float(fuzzy_item.text()) if fuzzy_item and fuzzy_item.text() else None
                 if val is not None:
-                    cur.execute(f'INSERT INTO "{fuzzy_table}" (valeur, fuzzy) VALUES (?, ?)', (val, fuzzy))
+                    cur.execute(f'INSERT INTO {qtable} (valeur, fuzzy) VALUES (?, ?)', (val, fuzzy))  # nosec B608 - qtable is quoted by _sqlite_identifier
 
             conn.commit()
             conn.close()
@@ -674,13 +689,15 @@ class FuzzyTextDialog(QDialog, FORM_CLASS):
             conn = psycopg2.connect(conninfo)
             cur = conn.cursor()
 
-            cur.execute(f"""
-                CREATE TABLE IF NOT EXISTS "{schema}"."{fuzzy_table}" (
+            from psycopg2 import sql as pgsql
+            mapping_table = pgsql.Identifier(schema, fuzzy_table)
+            cur.execute(pgsql.SQL("""
+                CREATE TABLE IF NOT EXISTS {} (
                     valeur TEXT PRIMARY KEY,
                     fuzzy DOUBLE PRECISION
                 )
-            """)
-            cur.execute(f'DELETE FROM "{schema}"."{fuzzy_table}"')
+            """).format(mapping_table))
+            cur.execute(pgsql.SQL("DELETE FROM {}").format(mapping_table))
 
             for row in range(self.tableMapping.rowCount()):
                 val_item = self.tableMapping.item(row, 0)
@@ -688,7 +705,7 @@ class FuzzyTextDialog(QDialog, FORM_CLASS):
                 val = val_item.text() if val_item else None
                 fuzzy = float(fuzzy_item.text()) if fuzzy_item and fuzzy_item.text() else None
                 if val is not None:
-                    cur.execute(f'INSERT INTO "{schema}"."{fuzzy_table}" (valeur, fuzzy) VALUES (%s, %s)', (val, fuzzy))
+                    cur.execute(pgsql.SQL('INSERT INTO {} (valeur, fuzzy) VALUES (%s, %s)').format(mapping_table), (val, fuzzy))
 
             conn.commit()
             conn.close()
@@ -785,7 +802,7 @@ class FuzzyTextDialog(QDialog, FORM_CLASS):
             conn = sqlite3.connect(path)
             cur = conn.cursor()
             try:
-                cur.execute(f'SELECT valeur, fuzzy FROM "{fuzzy_table}"')
+                cur.execute(f'SELECT valeur, fuzzy FROM {_sqlite_identifier(fuzzy_table)}')  # nosec B608 - identifier is quoted by _sqlite_identifier
                 rows = cur.fetchall()
             except sqlite3.OperationalError:
                 QMessageBox.information(self, "Info", f"Aucune table {fuzzy_table} trouvée.")
@@ -800,7 +817,8 @@ class FuzzyTextDialog(QDialog, FORM_CLASS):
             conn = psycopg2.connect(conninfo)
             cur = conn.cursor()
             try:
-                cur.execute(f'SELECT valeur, fuzzy FROM "{schema}"."{fuzzy_table}"')
+                from psycopg2 import sql as pgsql
+                cur.execute(pgsql.SQL('SELECT valeur, fuzzy FROM {}').format(pgsql.Identifier(schema, fuzzy_table)))
                 rows = cur.fetchall()
             except psycopg2.errors.UndefinedTable:
                 QMessageBox.information(self, "Info", f"Aucune table {fuzzy_table} trouvée.")
@@ -990,8 +1008,9 @@ class FuzzyTextDialog(QDialog, FORM_CLASS):
 
                 if not exists:
                     # Création de la table
-                    cur.execute(f"""
-                        CREATE TABLE {schema}.metafuzzy (
+                    from psycopg2 import sql as pgsql
+                    cur.execute(pgsql.SQL("""
+                        CREATE TABLE {}.metafuzzy (
                             id SERIAL PRIMARY KEY,
                             sourcefield TEXT,
                             function TEXT,
@@ -1001,11 +1020,12 @@ class FuzzyTextDialog(QDialog, FORM_CLASS):
                             datecreated TIMESTAMP,
                             username TEXT
                         );
-                    """)
+                    """).format(pgsql.Identifier(schema)))
                     conn.commit()
 
                     # Accorder tous les droits à l'utilisateur actuel
-                    cur.execute(f'GRANT ALL PRIVILEGES ON TABLE {schema}.metafuzzy TO {user};')
+                    cur.execute(pgsql.SQL("GRANT ALL PRIVILEGES ON TABLE {}.metafuzzy TO {}").format(
+                        pgsql.Identifier(schema), pgsql.Identifier(user)))
                     conn.commit()
                     # ⚡ Important : forcer QGIS à recharger les couches pour qu'il voie la nouvelle table
                     QgsProject.instance().reloadAllLayers()

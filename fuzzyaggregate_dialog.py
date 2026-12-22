@@ -1596,8 +1596,9 @@ class FuzzyAggregateDialog(QDialog, FORM_CLASS):
 
                 if not exists:
                     
-                    cur.execute(f"""
-                        CREATE TABLE {schema}.metafuzzy (
+                    from psycopg2 import sql as pgsql
+                    cur.execute(pgsql.SQL("""
+                        CREATE TABLE {}.metafuzzy (
                             id SERIAL PRIMARY KEY,
                             sourcefield TEXT,
                             function TEXT,
@@ -1607,10 +1608,14 @@ class FuzzyAggregateDialog(QDialog, FORM_CLASS):
                             datecreated TIMESTAMP,
                             username TEXT
                         );
-                    """)
+                    """).format(pgsql.Identifier(schema)))
                     conn.commit()
 
-                    cur.execute(f'GRANT ALL PRIVILEGES ON TABLE {schema}.metafuzzy TO {user};')
+                    cur.execute(
+                        pgsql.SQL("GRANT ALL PRIVILEGES ON TABLE {}.metafuzzy TO {}").format(
+                            pgsql.Identifier(schema), pgsql.Identifier(user)
+                        )
+                    )
                     conn.commit()
                     QgsProject.instance().reloadAllLayers()
 
@@ -1697,8 +1702,9 @@ class FuzzyAggregateDialog(QDialog, FORM_CLASS):
                 cur = conn.cursor()
 
                 # Crée la table si elle n'existe pas
-                cur.execute(f"""
-                    CREATE TABLE IF NOT EXISTS {schema}.metafuzzy (
+                from psycopg2 import sql as pgsql
+                cur.execute(pgsql.SQL("""
+                    CREATE TABLE IF NOT EXISTS {}.metafuzzy (
                         id SERIAL PRIMARY KEY,
                         sourcefield TEXT,
                         function TEXT,
@@ -1708,15 +1714,16 @@ class FuzzyAggregateDialog(QDialog, FORM_CLASS):
                         datecreated TIMESTAMP,
                         username TEXT
                     )
-                """)
+                """).format(pgsql.Identifier(schema)))
                          
                 # Insert de la ligne
-                cur.execute(f"""
-                    INSERT INTO {schema}.metafuzzy
+                cur.execute(pgsql.SQL("""
+                    INSERT INTO {}.metafuzzy
                     (sourcefield, function, params, source1, source2, datecreated, username)
                     VALUES (%s, %s, %s, %s, %s, %s, %s)
-                """, (field_name, fuzzy_type, str(params), source1 or "", source2 or "",
-                      date_str, user))
+                """).format(pgsql.Identifier(schema)),
+                    (field_name, fuzzy_type, str(params), source1 or "", source2 or "",
+                     date_str, user))
 
                 conn.commit()
                 cur.close()
@@ -2452,18 +2459,10 @@ import psycopg2
 from qgis.PyQt.QtCore import QCoreApplication
 _ = QCoreApplication.translate
 def overlay_postgis(layer1, layer2, output_table, operation="intersection"):
-    """
-    Effectue une opération spatiale (intersection ou union) entre deux couches PostGIS
-    et écrit le résultat dans une table PostGIS. Retourne la couche chargée dans QGIS.
-
-    :param layer1: QgsVectorLayer PostGIS
-    :param layer2: QgsVectorLayer PostGIS
-    :param output_table: nom de la table résultat (ex: "inter1_agg")
-    :param operation: "intersection" ou "union"
-    """
+    """Effectue une opération spatiale PostGIS avec identifiants SQL composés sûrement."""
     from qgis.core import QgsVectorLayer, QgsProject, QgsDataSourceUri, QgsField
     from qgis.PyQt.QtCore import QVariant
-    import psycopg2
+    from psycopg2 import sql as pgsql
 
     if layer1.providerType() not in ["postgres", "postgis"] or layer2.providerType() not in ["postgres", "postgis"]:
         raise Exception("Les deux couches doivent être PostGIS")
@@ -2471,105 +2470,76 @@ def overlay_postgis(layer1, layer2, output_table, operation="intersection"):
     uri1 = QgsDataSourceUri(layer1.source())
     schema = uri1.schema() or "public"
     conninfo = uri1.connectionInfo()
-    table = output_table.lower()
-    agg_field = table  # champ d’agrégation automatique
-
-    # Récupération des noms de géométrie
+    table = str(output_table).lower()
     geom1 = layer1.dataProvider().geometryColumnName()
     geom2 = layer2.dataProvider().geometryColumnName()
-
-    # Fonction pour créer des noms de champs valides pour SQL
-    def sql_safe(field_name):
-        safe_name = "".join([c if c.isalnum() or c=="_" else "_" for c in field_name])
-        if safe_name[0].isdigit():
-            safe_name = "_" + safe_name
-        return safe_name
-
-    # Récupération des champs et création liste SQL avec préfixes a_ et b_
     fields1 = [f.name() for f in layer1.fields() if f.name() != geom1]
     fields2 = [f.name() for f in layer2.fields() if f.name() != geom2]
-    select_fields1 = ", ".join([f'a."{f}" AS a_{sql_safe(f)}' for f in fields1])
-    select_fields2 = ", ".join([f'b."{f}" AS b_{sql_safe(f)}' for f in fields2])
-    # Vérification que les deux couches ont le même SRID
     srid_a = layer1.crs().postgisSrid()
     srid_b = layer2.crs().postgisSrid()
-
     if srid_a != srid_b:
-        # Deux choix possibles : soit bloquer, soit transformer
-        # --- OPTION 1 : bloquer avec un message clair ---
-        raise Exception(f"Les couches doivent avoir le même SRID (a={srid_a}, b={srid_b}). "
-                        f"Veuillez reprojeter une couche avant de relancer.")
+        raise Exception(f"Les couches doivent avoir le même SRID (a={srid_a}, b={srid_b}). Veuillez reprojeter une couche avant de relancer.")
 
-        # --- OPTION 2 : transformer automatiquement b vers le SRID de a ---
-        # (à décommenter si tu veux l’appliquer automatiquement)
-        # QMessageBox.warning(None, "SRID différent",
-        #                     f"La couche B (SRID {srid_b}) a été reprojetée vers {srid_a}.")
-        # srid_b = srid_a
+    def safe_alias(name):
+        value = "".join(c if c.isalnum() or c == "_" else "_" for c in name)
+        if not value or value[0].isdigit():
+            value = "_" + value
+        return value
 
-    # Construction du SQL selon l'opération
     if operation == "intersection":
-        geom_sql = f'ST_Intersection(a."{geom1}", b."{geom2}") AS geom'
-        join_clause = f'FROM "{schema}"."{layer1.name()}" a JOIN "{schema}"."{layer2.name()}" b ON ST_Intersects(a."{geom1}", b."{geom2}")'
-        sql = f"""
-        CREATE TABLE "{schema}"."{table}" AS
-        SELECT
-            ROW_NUMBER() OVER () AS gid,
-            {select_fields1},
-            {select_fields2},
-            {geom_sql}
-        {join_clause};
-        """
+        select_a = pgsql.SQL(", ").join(
+            pgsql.SQL('a.{} AS {}').format(pgsql.Identifier(f), pgsql.Identifier('a_' + safe_alias(f))) for f in fields1
+        )
+        select_b = pgsql.SQL(", ").join(
+            pgsql.SQL('b.{} AS {}').format(pgsql.Identifier(f), pgsql.Identifier('b_' + safe_alias(f))) for f in fields2
+        )
+        selections = [x for x in (select_a, select_b) if x]
+        selections.append(pgsql.SQL('ST_Intersection(a.{}, b.{}) AS geom').format(pgsql.Identifier(geom1), pgsql.Identifier(geom2)))
+        query = pgsql.SQL("""
+            CREATE TABLE {}.{} AS
+            SELECT ROW_NUMBER() OVER () AS gid, {}
+            FROM {}.{} AS a JOIN {}.{} AS b
+              ON ST_Intersects(a.{}, b.{})
+        """).format(
+            pgsql.Identifier(schema), pgsql.Identifier(table), pgsql.SQL(', ').join(selections),
+            pgsql.Identifier(schema), pgsql.Identifier(layer1.name()),
+            pgsql.Identifier(schema), pgsql.Identifier(layer2.name()),
+            pgsql.Identifier(geom1), pgsql.Identifier(geom2)
+        )
     elif operation == "union":
-        sql = build_union_sql(layer1, layer2, schema, table, geom1, geom2,srid_a)
+        query = build_union_sql(layer1, layer2, schema, table, geom1, geom2, srid_a)
     else:
         raise Exception("Opération non supportée : choisir 'intersection' ou 'union'")
 
-    # Connexion à Postgres
     conn = psycopg2.connect(conninfo)
     cur = conn.cursor()
-
-    # Supprimer la table si elle existe
-    cur.execute(f'DROP TABLE IF EXISTS "{schema}"."{table}" CASCADE;')
-    conn.commit()
-
-    # Création de la table résultat
     try:
-        cur.execute(sql)
+        cur.execute(pgsql.SQL('DROP TABLE IF EXISTS {}.{} CASCADE').format(pgsql.Identifier(schema), pgsql.Identifier(table)))
+        cur.execute(query)
+        cur.execute(pgsql.SQL("ALTER TABLE {}.{} ADD COLUMN IF NOT EXISTS {} double precision").format(
+            pgsql.Identifier(schema), pgsql.Identifier(table), pgsql.Identifier(table)))
         conn.commit()
     except Exception as e:
         conn.rollback()
         raise Exception(f"Erreur SQL PostGIS ({operation}) : {e}")
-
-    # Ajouter le champ d’agrégation nommé comme la table
-    try:
-        cur.execute(f"""
-            ALTER TABLE "{schema}"."{table}"
-            ADD COLUMN IF NOT EXISTS "{table}" double precision;
-        """)
-        conn.commit()
-    except Exception as e:
-        conn.rollback()
-        raise Exception(f"Erreur création champ d’agrégation : {e}")
     finally:
         cur.close()
         conn.close()
 
-    # Charger la couche dans QGIS
-    uri_out = f"dbname='{uri1.database()}' host={uri1.host()} port={uri1.port()} user={uri1.username()} password={uri1.password()} schema={schema} table={table} (geom)"
-    new_layer = QgsVectorLayer(uri_out, table, "postgres")
+    uri_out = QgsDataSourceUri()
+    uri_out.setConnection(uri1.host(), str(uri1.port()), uri1.database(), uri1.username(), uri1.password())
+    uri_out.setDataSource(schema, table, "geom")
+    new_layer = QgsVectorLayer(uri_out.uri(), table, "postgres")
     if not new_layer.isValid():
         raise Exception("Impossible de charger la couche résultante")
-
-    # --- Ajout du champ d'agrégation ---
-    agg_field = output_table  # nom identique à la table
+    agg_field = output_table
     provider = new_layer.dataProvider()
     if agg_field not in [f.name() for f in provider.fields()]:
         provider.addAttributes([QgsField(agg_field, QVariant.Double)])
         new_layer.updateFields()
-
     QgsProject.instance().addMapLayer(new_layer)
 
-    # Définir la symbologie floue
+    # Définir la symbologie floue (conservée à l'identique de la version 3.0.2)
     classes = [
         (0.0, 0.125, "#ff0000", QCoreApplication.translate("FuzzyAttributes", "0 – 0.125 (mauvais)")),
         (0.125, 0.375, "#ff7f00", QCoreApplication.translate("FuzzyAttributes", "0.125 – 0.375 (médiocre)")),
@@ -2586,112 +2556,75 @@ def overlay_postgis(layer1, layer2, output_table, operation="intersection"):
 
     renderer = QgsGraduatedSymbolRenderer(agg_field, ranges)
     renderer.setMode(QgsGraduatedSymbolRenderer.Mode.Custom)
-
     new_layer.setRenderer(renderer)
     new_layer.triggerRepaint()
     return new_layer
 
 def build_union_sql(layer1, layer2, schema, table, geom1, geom2, srid):
-    """
-    Construit une requête SQL pour une union spatiale complète entre deux couches PostGIS,
-    en convertissant tous les attributs en TEXT pour homogénéiser les types.
-    Forçage du type en MultiPolygon.
-    """
-    def sql_safe(name):
-        safe = "".join(c if c.isalnum() or c == "_" else "_" for c in name)
-        if safe and safe[0].isdigit():
-            safe = "_" + safe
-        return safe or "field"
+    """Construit une requête d'union PostGIS avec tous les identifiants échappés."""
+    from psycopg2 import sql as pgsql
 
-    # Champs hors géométrie
+    def safe_alias(name):
+        value = "".join(c if c.isalnum() or c == "_" else "_" for c in name)
+        if not value or value[0].isdigit():
+            value = "_" + value
+        return value
+
     fields1 = [f.name() for f in layer1.fields() if f.name() != geom1]
     fields2 = [f.name() for f in layer2.fields() if f.name() != geom2]
-
-    # Tous les champs de a en TEXT
-    a_cols = [f'CAST(a."{f}" AS text) AS a_{sql_safe(f)}' for f in fields1]
-    # Tous les champs de b en TEXT
-    b_cols = [f'CAST(b."{f}" AS text) AS b_{sql_safe(f)}' for f in fields2]
-
-    # Colonnes NULL aussi en TEXT
-    a_nulls = [f'NULL::text AS a_{sql_safe(f)}' for f in fields1]
-    b_nulls = [f'NULL::text AS b_{sql_safe(f)}' for f in fields2]
-
-    sql = f"""
-    CREATE TABLE "{schema}"."{table}" AS
+    a_cols = [pgsql.SQL('CAST(a.{} AS text) AS {}').format(pgsql.Identifier(f), pgsql.Identifier('a_' + safe_alias(f))) for f in fields1]
+    b_cols = [pgsql.SQL('CAST(b.{} AS text) AS {}').format(pgsql.Identifier(f), pgsql.Identifier('b_' + safe_alias(f))) for f in fields2]
+    a_nulls = [pgsql.SQL('NULL::text AS {}').format(pgsql.Identifier('a_' + safe_alias(f))) for f in fields1]
+    b_nulls = [pgsql.SQL('NULL::text AS {}').format(pgsql.Identifier('b_' + safe_alias(f))) for f in fields2]
+    all_cols = lambda left, right: pgsql.SQL(', ').join(left + right)
+    template = pgsql.SQL("""
+    CREATE TABLE {}.{} AS
     WITH inter AS (
-        SELECT
-            {", ".join(a_cols + b_cols)},
-            ST_SetSRID(
-                ST_Multi(ST_CollectionExtract(ST_Intersection(a."{geom1}", b."{geom2}"), 3)),
-                {srid}
-            ) AS geom
-        FROM "{schema}"."{layer1.name()}" a
-        JOIN "{schema}"."{layer2.name()}" b
-        ON ST_Intersects(a."{geom1}", b."{geom2}")
-        WHERE NOT ST_IsEmpty(ST_Intersection(a."{geom1}", b."{geom2}"))
+        SELECT {}, ST_SetSRID(ST_Multi(ST_CollectionExtract(ST_Intersection(a.{}, b.{}), 3)), {}) AS geom
+        FROM {}.{} a JOIN {}.{} b ON ST_Intersects(a.{}, b.{})
+        WHERE NOT ST_IsEmpty(ST_Intersection(a.{}, b.{}))
     ),
     aonly AS (
-        SELECT
-            {", ".join(a_cols + b_nulls)},
-            ST_SetSRID(
-                ST_Multi(ST_CollectionExtract(
-                    ST_Difference(
-                        a."{geom1}",
-                        (
-                            SELECT ST_Union(ST_Intersection(a2."{geom1}", b2."{geom2}"))
-                            FROM "{schema}"."{layer1.name()}" a2
-                            JOIN "{schema}"."{layer2.name()}" b2
-                            ON ST_Intersects(a2."{geom1}", b2."{geom2}")
-                        )
-                    ), 3
-                )),
-                {srid}
-            ) AS geom
-        FROM "{schema}"."{layer1.name()}" a
-        WHERE NOT ST_IsEmpty(ST_Difference(a."{geom1}", (
-                SELECT ST_Union(ST_Intersection(a2."{geom1}", b2."{geom2}"))
-                FROM "{schema}"."{layer1.name()}" a2
-                JOIN "{schema}"."{layer2.name()}" b2
-                ON ST_Intersects(a2."{geom1}", b2."{geom2}")
+        SELECT {}, ST_SetSRID(ST_Multi(ST_CollectionExtract(ST_Difference(a.{}, (
+            SELECT ST_Union(ST_Intersection(a2.{}, b2.{}))
+            FROM {}.{} a2 JOIN {}.{} b2 ON ST_Intersects(a2.{}, b2.{})
+        )), 3)), {}) AS geom
+        FROM {}.{} a
+        WHERE NOT ST_IsEmpty(ST_Difference(a.{}, (
+            SELECT ST_Union(ST_Intersection(a2.{}, b2.{}))
+            FROM {}.{} a2 JOIN {}.{} b2 ON ST_Intersects(a2.{}, b2.{})
         )))
     ),
     bonly AS (
-        SELECT
-            {", ".join(a_nulls + b_cols)},
-            ST_SetSRID(
-                ST_Multi(ST_CollectionExtract(
-                    ST_Difference(
-                        b."{geom2}",
-                        (
-                            SELECT ST_Union(ST_Intersection(a2."{geom1}", b2."{geom2}"))
-                            FROM "{schema}"."{layer1.name()}" a2
-                            JOIN "{schema}"."{layer2.name()}" b2
-                            ON ST_Intersects(a2."{geom1}", b2."{geom2}")
-                        )
-                    ), 3
-                )),
-                {srid}
-            ) AS geom
-        FROM "{schema}"."{layer2.name()}" b
-        WHERE NOT ST_IsEmpty(ST_Difference(b."{geom2}", (
-                SELECT ST_Union(ST_Intersection(a2."{geom1}", b2."{geom2}"))
-                FROM "{schema}"."{layer1.name()}" a2
-                JOIN "{schema}"."{layer2.name()}" b2
-                ON ST_Intersects(a2."{geom1}", b2."{geom2}")
+        SELECT {}, ST_SetSRID(ST_Multi(ST_CollectionExtract(ST_Difference(b.{}, (
+            SELECT ST_Union(ST_Intersection(a2.{}, b2.{}))
+            FROM {}.{} a2 JOIN {}.{} b2 ON ST_Intersects(a2.{}, b2.{})
+        )), 3)), {}) AS geom
+        FROM {}.{} b
+        WHERE NOT ST_IsEmpty(ST_Difference(b.{}, (
+            SELECT ST_Union(ST_Intersection(a2.{}, b2.{}))
+            FROM {}.{} a2 JOIN {}.{} b2 ON ST_Intersects(a2.{}, b2.{})
         )))
     )
-    SELECT ROW_NUMBER() OVER () AS gid, *
-    FROM (
-        SELECT * FROM inter
-        UNION ALL
-        SELECT * FROM aonly
-        UNION ALL
-        SELECT * FROM bonly
-    ) AS all_union;
-    """
-
-    return sql
-
+    SELECT ROW_NUMBER() OVER () AS gid, * FROM (
+        SELECT * FROM inter UNION ALL SELECT * FROM aonly UNION ALL SELECT * FROM bonly
+    ) AS all_union
+    """)
+    I=lambda name: pgsql.Identifier(name)
+    S=lambda name: pgsql.Identifier(schema, name)
+    I=lambda name: pgsql.Identifier(name)
+    return template.format(
+        I(schema), I(table), all_cols(a_cols,b_cols), I(geom1), I(geom2), pgsql.Literal(int(srid)),
+        I(schema), I(layer1.name()), I(schema), I(layer2.name()), I(geom1), I(geom2), I(geom1), I(geom2),
+        all_cols(a_cols,b_nulls), I(geom1), I(geom1), I(geom2),
+        I(schema), I(layer1.name()), I(schema), I(layer2.name()), I(geom1), I(geom2), pgsql.Literal(int(srid)),
+        I(schema), I(layer1.name()), I(geom1), I(geom1), I(geom2),
+        I(schema), I(layer1.name()), I(schema), I(layer2.name()), I(geom1), I(geom2),
+        all_cols(a_nulls,b_cols), I(geom2), I(geom1), I(geom2),
+        I(schema), I(layer1.name()), I(schema), I(layer2.name()), I(geom1), I(geom2), pgsql.Literal(int(srid)),
+        I(schema), I(layer2.name()), I(geom2), I(geom1), I(geom2),
+        I(schema), I(layer1.name()), I(schema), I(layer2.name()), I(geom1), I(geom2)
+    )
 
 
 def save_postgis_default_style_from_layer(layer, schema=None, style_name="default"):
@@ -2749,7 +2682,7 @@ def save_postgis_default_style_from_layer(layer, schema=None, style_name="defaul
         cur = conn.cursor()
 
         # créer table layer_styles si nécessaire (ne modifie pas si déjà existante)
-        cur.execute(f"""
+        cur.execute("""
             CREATE TABLE IF NOT EXISTS layer_styles (
                 id serial primary key,
                 f_table_catalog text,
@@ -2802,10 +2735,13 @@ def save_postgis_default_style_from_layer(layer, schema=None, style_name="defaul
         cols = [c for c in row.keys() if c in existing_cols]
         vals = [row[c] for c in cols]
 
-        placeholders = ", ".join(["%s"] * len(cols))
-        col_list = ", ".join(cols)
-        sql = f"INSERT INTO layer_styles ({col_list}) VALUES ({placeholders})"
-        cur.execute(sql, vals)
+        from psycopg2 import sql as pgsql
+        insert_query = pgsql.SQL("INSERT INTO {} ({}) VALUES ({})").format(
+            pgsql.Identifier("layer_styles"),
+            pgsql.SQL(", ").join(pgsql.Identifier(c) for c in cols),
+            pgsql.SQL(", ").join(pgsql.Placeholder() for _ in cols)
+        )
+        cur.execute(insert_query, vals)
 
         conn.commit()
         cur.close()
