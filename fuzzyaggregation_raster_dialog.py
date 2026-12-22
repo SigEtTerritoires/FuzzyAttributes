@@ -74,6 +74,19 @@ class RasterAggregationDialog(QDialog):
             "Nearest Neighbor", "Bilinear", "Cubic", "Lanczos"
         ])
         layout.addWidget(self.resamplingCombo)
+
+        # --- Famille d'opérateurs : même choix que pour l'agrégation vectorielle ---
+        method_group = QGroupBox(self.tr("Méthode d’agrégation"))
+        method_layout = QVBoxLayout(method_group)
+        self.radioHistorical = QRadioButton(self.tr("Fonctions historiques"), method_group)
+        self.radioImproved = QRadioButton(
+            self.tr("Triangulation / fonctions améliorées"), method_group
+        )
+        self.radioHistorical.setChecked(True)
+        method_layout.addWidget(self.radioHistorical)
+        method_layout.addWidget(self.radioImproved)
+        layout.addWidget(method_group)
+
         # --- Bouton pour définir la fonction d'agrégation ---
         h = QHBoxLayout()
         self.btnDefineFunction = QPushButton(self.tr("Définir la fonction d'agrégation..."))
@@ -146,6 +159,9 @@ class RasterAggregationDialog(QDialog):
             "extent": "intersection" if self.extIntersection.isChecked() else "union",
             "resampling": self.resamplingCombo.currentText(),
             "function_code": getattr(self, "aggregation_function_code", None),
+            "aggregation_method": (
+                "historical" if self.radioHistorical.isChecked() else "improved"
+            ),
             "function": getattr(self, "aggregation_function", None),
         }
         return config
@@ -160,30 +176,19 @@ class RasterAggregationDialog(QDialog):
         dlg = AggregationFunctionDialog()
         dlg.set_criteria_labels(nom_couche_1, nom_couche_2)
 
-        # si tu as déjà une fonction définie
-        # Si tu as déjà une fonction définie
+        # Restaurer les réponses précédentes. set_selected_values() détermine
+        # lui-même l'état de symétrie à partir du code à cinq chiffres.
         if hasattr(self, "aggregation_function_code") and self.aggregation_function_code:
             dlg.set_selected_values(self.aggregation_function_code)
-
-
-            if self.aggregation_function_code[0] == self.aggregation_function_code[3]:
-                dlg.checkSymmetry.setChecked(True)
-                dlg.group4.show()
-                dlg.line.show()
-                dlg.label_symmetry_test.show()
-            else:
-                dlg.checkSymmetry.setChecked(False)
-                dlg.group4.hide()
-                dlg.line.hide()
-                dlg.label_symmetry_test.hide()
 
         # Lancement du dialogue
         if dlg.exec():
             result = dlg.get_selected_values()
+            if not result:
+                return
             self.aggregation_function_code = result
-            # ⚠️ ta variable s'appelle self.lblFunctionSummary, pas self.functionLabel
-            self.lblFunctionSummary.setText(f"Code sélectionné : {result}")
-            self.lblFunctionSummary.setStyleSheet("")  # couleur normale
+            self.lblFunctionSummary.setText(self.tr("Code sélectionné : {0}").format(result))
+            self.lblFunctionSummary.setStyleSheet("")
     def validate_and_accept(self):
         if not self.aggregation_function_code:
             QMessageBox.warning(
@@ -209,7 +214,10 @@ class RasterAggregationDialog(QDialog):
         # --- Construire la fonction ---
         try:
             from .fuzzy_functions import get_aggregation_function
-            self.aggregation_function = get_aggregation_function(self.aggregation_function_code)
+            method = "historical" if self.radioHistorical.isChecked() else "improved"
+            self.aggregation_function = get_aggregation_function(
+                self.aggregation_function_code, method=method
+            )
         except Exception as e:
             QMessageBox.critical(
                 self,self.tr(

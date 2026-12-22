@@ -7,8 +7,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 ## [Unreleased]
 
 ---
+## [3.0.1] – To be released
 
-## [3.0.0] – To be released
+This version harmonizes the functions used by vector and raster aggregation.
+
+### Changed
+- Harmonized the mathematical functions used by vector and raster aggregation.
+- Integrated the historical, enhanced, triangulated, and asymmetric operator families into raster processing.
+- Retained the raster dialog with its five questions and five-digit operator coding.
+- Preserved the existing raster mechanisms for handling dimensions, extents, alignment, and resampling.
+
+## [3.0.0] – 2026-12-22
 
 This release brings a major evolution of the **Fuzzy Aggregation** module: a review of the historical functions, new variants, Delaunay triangulation, stronger mathematical validation, and a dedicated analysis and comparison laboratory.
 

@@ -1,4 +1,4 @@
-﻿# fuzzy_functions.py
+# fuzzy_functions.py
 import math
 
 def fuzzy_442(x, y):
@@ -1059,18 +1059,69 @@ def generate_asymmetric_function(code):
         "bornes": "[0,1] garanties par interpolation convexe"
     }
 
-# --- Sélecteur générique ---
-def get_aggregation_function(code):
-    code3 = code[:3]
-    code4 = code
+# --- Sélecteur des fonctions d'agrégation ---
+def is_symmetric_aggregation_code(code):
+    """Détermine la symétrie selon le format du code.
 
-    if code4[0] == code4[-1]:  # symétrique
-        if code3 in agg_functions:
-            return agg_functions[code3]
-        else:
-            func, _ = generate_fuzzy_function(code3)
-            return func
-    else:  # asymétrique
-        func, _ = generate_asymmetric_function(code4)
+    - 3 chiffres : code symétrique historique.
+    - 4 chiffres : ancien format asymétrique/symétrique.
+    - 5 chiffres : comparaison des deux paires de points inversés
+      (Q1 == Q4 et Q3 == Q5), conformément au dialogue actuel.
+    """
+    if not isinstance(code, str) or not code.isdigit():
+        raise ValueError("Le code d'agrégation doit être une chaîne numérique.")
+    if any(char not in "01234" for char in code):
+        raise ValueError("Les chiffres autorisés dans un code sont 0 à 4.")
+    if len(code) == 3:
+        return True
+    if len(code) == 4:
+        return code[0] == code[3]
+    if len(code) == 5:
+        return code[0] == code[3] and code[2] == code[4]
+    raise ValueError("Le code doit comporter 3, 4 ou 5 chiffres.")
+
+
+def get_aggregation_function(code, method="historical"):
+    """Construit l'opérateur correspondant au code et à la famille choisie.
+
+    method='historical' reproduit le comportement historique.
+    method='improved' utilise les six fonctions _new lorsqu'elles existent,
+    et la triangulation Delaunay pour les autres codes symétriques.
+    Les codes asymétriques à 5 chiffres utilisent le générateur Delaunay,
+    comme dans le traitement vectoriel actuel.
+
+    Le retour reste une fonction scalaire : le moteur raster l'applique
+    ensuite pixel par pixel à ses tableaux NumPy.
+    """
+    if method not in ("historical", "improved"):
+        raise ValueError("Famille d'opérateurs inconnue : %s" % method)
+
+    is_symmetric = is_symmetric_aggregation_code(code)
+    code3 = code[:3]
+
+    if not is_symmetric:
+        # Le raster réutilise exactement le générateur employé par le vectoriel.
+        from .fuzzyaggregate_dialog import generate_asymmetric_function as vector_generate_asymmetric_function
+        func, _params = vector_generate_asymmetric_function(code)
         return func
+
+    if code3 not in agg_functions:
+        raise ValueError("Code d'opérateur symétrique inconnu : %s" % code3)
+
+    if method == "historical":
+        return agg_functions[code3]
+
+    # Même règle que dans FuzzyAggregateDialog : les six codes concernés
+    # utilisent leur fonction améliorée ; les autres sont triangulés.
+    from .fuzzy_new_functions import NEW_SYMMETRIC_FUNCTIONS
+    if code3 in NEW_SYMMETRIC_FUNCTIONS:
+        return NEW_SYMMETRIC_FUNCTIONS[code3]
+
+    # Réutiliser exactement le générateur triangulé employé par le vectoriel.
+    # Import local pour éviter toute dépendance circulaire au chargement du plugin.
+    from .fuzzyaggregate_dialog import generate_triangular_from_code
+    func, _params = generate_triangular_from_code(
+        code3, symmetric=True, base_function=agg_functions[code3]
+    )
+    return func
 

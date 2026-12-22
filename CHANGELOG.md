@@ -7,8 +7,17 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 ## [Unreleased]
 
 ---
+## [3.0.1] – À publier
 
-## [3.0.0] – À publier
+Cette version harmonise les fonctions utilisées par les agrégations vectorielles et raster.
+
+### Modifié
+- Harmonisation des fonctions mathématiques utilisées par l'agrégation vectorielle et l'agrégation raster.
+- Intégration dans le traitement raster des familles d'opérateurs historiques, améliorés, triangulés et asymétriques.
+- Conservation du dialogue raster à cinq questions et de son codage à cinq chiffres.
+- Conservation des mécanismes raster existants de gestion des dimensions, emprises, alignements et rééchantillonnage.
+
+## [3.0.0] – 2026-12-21
 
 Cette version apporte une évolution majeure du module **Fuzzy Aggregation** : réexamen des fonctions historiques, nouvelles variantes, interpolation triangulée, contrôles mathématiques renforcés et laboratoire d'analyse et de comparaison.
 

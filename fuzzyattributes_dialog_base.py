@@ -66,7 +66,7 @@ class Ui_FuzzyAttributesDialog(object):
 
     def retranslateUi(self, FuzzyAttributesDialog):
         _translate = QtCore.QCoreApplication.translate
-        FuzzyAttributesDialog.setWindowTitle(_translate("FuzzyAttributesDialog", "Transformation floue d\'attributs"))
+        FuzzyAttributesDialog.setWindowTitle(_translate("FuzzyAttributesDialog", "Transformation floue des attributs"))
         self.btnShowStats.setText(_translate("FuzzyAttributesDialog", "Statistiques"))
         self.btnShowStats.setToolTip(_translate("FuzzyAttributesDialog", "Afficher les statistiques du champ"))
         self.paramLineEdit.setPlaceholderText(_translate("FuzzyAttributesDialog", "Paramètres séparés par des virgules"))

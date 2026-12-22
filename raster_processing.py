@@ -181,6 +181,33 @@ def raster_to_array_gdal(path):
         arr[arr == nodata] = np.nan
     return arr
 
+
+def apply_scalar_aggregation(func, values_a, values_b, block_size=250000):
+    """Applique une fonction scalaire à deux tableaux NumPy, par blocs.
+
+    Les opérateurs du plugin utilisent parfois float(), math.* et des tests
+    conditionnels Python : ils ne peuvent donc pas recevoir directement des
+    ndarrays. Cette fonction conserve exactement leur calcul scalaire tout en
+    limitant la taille des tableaux temporaires.
+    """
+    values_a = np.asarray(values_a, dtype=np.float64).ravel()
+    values_b = np.asarray(values_b, dtype=np.float64).ravel()
+    if values_a.shape != values_b.shape:
+        raise ValueError("Les deux tableaux de valeurs fuzzy doivent avoir la même taille.")
+    if block_size <= 0:
+        raise ValueError("La taille des blocs doit être strictement positive.")
+
+    output = np.empty(values_a.size, dtype=np.float64)
+    for start in range(0, values_a.size, block_size):
+        stop = min(start + block_size, values_a.size)
+        output[start:stop] = np.fromiter(
+            (float(func(float(a), float(b)))
+             for a, b in zip(values_a[start:stop], values_b[start:stop])),
+            dtype=np.float64,
+            count=stop - start
+        )
+    return output
+
 def run_raster_aggregation(config):
     """
     Agrège deux rasters avec une fonction floue pixel par pixel.
@@ -235,9 +262,15 @@ def run_raster_aggregation(config):
         raise ValueError(f"Shapes finales incompatibles: {arr1.shape} vs {arr2.shape}")
 
     # --- Appliquer la fonction floue pixel par pixel ---
+    # Les opérateurs historiques et les fonctions générées sont scalaires
+    # (math.sqrt, float(), conditions Python...). On les applique donc par
+    # blocs avec une conversion explicite des pixels en float. Cela évite de
+    # transmettre des ndarrays à une fonction scalaire et limite la mémoire.
     mask = np.isnan(arr1) | np.isnan(arr2)
-    result = np.full_like(arr1, -9999, dtype=float)
-    result[~mask] = func(arr1[~mask], arr2[~mask])
+    result = np.full(arr1.shape, -9999.0, dtype=np.float64)
+    result[~mask] = apply_scalar_aggregation(
+        func, arr1[~mask], arr2[~mask], block_size=250000
+    )
 
 
 
@@ -302,7 +335,12 @@ def run_raster_aggregation(config):
     QgsProject.instance().addMapLayer(output_layer)
     source1 = raster1.dataProvider().dataSourceUri()
     source2 = raster2.dataProvider().dataSourceUri()
-    save_raster_metadata(out_path, "", func, "", source1, source2)
+    metadata_function = config.get("function_code") or getattr(func, "__name__", "aggregation")
+    metadata_method = config.get("aggregation_method", "historical")
+    save_raster_metadata(
+        out_path, "", "%s (%s)" % (metadata_function, metadata_method),
+        "", source1, source2
+    )
     # Shader et rampe
     shader = QgsRasterShader()
     color_ramp = QgsColorRampShader()

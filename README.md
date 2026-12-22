@@ -30,7 +30,7 @@
 
 ---
 
-**Version 3.0.0** — Major update of the fuzzy aggregation engine, with historical operator preservation, improved and triangulated functions, analytical monotonicity validation, the Aggregation Laboratory, and expanded translations.
+**Version 3.0.1** — Major update of the fuzzy aggregation engine, with historical operator preservation, improved and triangulated functions, analytical monotonicity validation, the Aggregation Laboratory, and expanded translations.
 
 ---
 
@@ -83,28 +83,37 @@ Novos módulos raster:
 
 ## 🧩 Features
 
-- **Vector**
-  - Numeric field fuzzification (lin/tri/trap/sigmoid/gaussian).
-  - Text → fuzzy mapping table.
-  - Fuzzy aggregation of multiple criteria (vector).
-  - Historical aggregation operators retained for backward compatibility.
-  - Six dedicated improved aggregation functions and 44 Delaunay-triangulated variants.
-  - Asymmetric function generation with five-digit codes, while retaining legacy four-digit code support.
-  - Analytical monotonicity checks; non-monotone generated functions are rejected before aggregation.
-  - Aggregation Laboratory: side-by-side operator comparison, 2D/3D surfaces, difference maps and diagnostic indicators.
+### Vector
+- Fuzzification of numeric fields using linear, triangular, trapezoidal, sigmoid (S/Z) and Gaussian membership functions.
+- Text-to-fuzzy mapping.
+- Fuzzy aggregation of criteria.
+- Historical aggregation operators retained for compatibility.
+- Six enhanced operators, identified by the `_new` suffix.
+- Asymmetric aggregation-function generation, including five-digit codes and compatibility with historical four-digit codes.
+- Delaunay-triangulated variants using barycentric interpolation.
+- Analytical checks of monotonicity and operator properties.
 
-- **Raster**
-  - Fuzzy transformation of single-band rasters.
-  - Raster aggregation (two rasters) with reprojection/resampling/extent handling.
-  - Classes → fuzzy: reclassify categorical raster using CSV.
+### Aggregation laboratory
+The independent laboratory is intended for advanced users who want to inspect and compare aggregation operators. It provides:
+- Three operator families: Historical (Legacy), Enhanced and Triangulated.
+- Function descriptions and mathematical expressions.
+- Checks for bounds, symmetry, monotonicity and numerical continuity.
+- Interactive 2D maps and 3D surfaces.
+- Comparison of two operators, an absolute-difference map, maximum and mean absolute differences, and RMSE.
+- Explanatory help for the three-digit laboratory codes. These are distinct from the five-digit codes used by the regular asymmetric aggregation workflow.
 
-- **General**
-  - Multilingual aggregation laboratory and aggregation dialogs (FR / EN / ES / PT).
-  - Visual function preview, help tooltips.
-  - Automatic metadata `.fzy` generation.
-  - Output symbology (graduated or color ramp).
-  - Multilingual: FR / EN / ES / PT.
-  - Compatible Qt5 & Qt6, QGIS ≥ 3.40 and QGIS 4.x (tested).
+### Raster
+- Fuzzy transformation of single-band rasters.
+- Fuzzy aggregation of two rasters.
+- Reclassification of categorical rasters from a CSV class-to-fuzzy-value mapping.
+- Raster aggregation retains its dedicated five-question preference dialog and five-digit operator coding.
+- Raster aggregation uses the harmonized function families: historical, enhanced, triangulated and asymmetric operators.
+- Existing raster processing for extent, dimensions, alignment and resampling is retained.
+
+### General
+- Automatic `.fzy` metadata files for generated rasters.
+- Output symbology options (graduated symbols or color ramp).
+- Multilingual interface and translations: French, English, Spanish and Portuguese.
 
 ---
 
