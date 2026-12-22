@@ -94,13 +94,30 @@ Novos módulos raster:
 - Analytical checks of monotonicity and operator properties.
 
 ### Aggregation laboratory
-The independent laboratory is intended for advanced users who want to inspect and compare aggregation operators. It provides:
-- Three operator families: Historical (Legacy), Enhanced and Triangulated.
-- Function descriptions and mathematical expressions.
-- Checks for bounds, symmetry, monotonicity and numerical continuity.
-- Interactive 2D maps and 3D surfaces.
-- Comparison of two operators, an absolute-difference map, maximum and mean absolute differences, and RMSE.
-- Explanatory help for the three-digit laboratory codes. These are distinct from the five-digit codes used by the regular asymmetric aggregation workflow.
+
+The independent aggregation laboratory is designed for advanced users, researchers and anyone interested in exploring, understanding and comparing fuzzy aggregation operators.
+
+It provides:
+
+- **Four operator families:**
+  - Historical (Legacy): original aggregation functions.
+  - Enhanced: six improved functions identified by the `_new` suffix.
+  - Triangulated: 44 variants based on Delaunay triangulation and barycentric interpolation.
+  - Asymmetric: operators generated from five-digit reference codes.
+- Function descriptions, mathematical expressions and reference-point information.
+- Interactive testing of aggregation functions using input values A and B.
+- Mathematical property checks, including bounds [0,1], symmetry, monotonicity and numerical continuity.
+- Interactive 2D maps and 3D surfaces for visualizing operator behaviour.
+- Comparison of two operators, including side-by-side 3D surfaces, an absolute-difference map and statistical indicators:
+  - Maximum absolute difference.
+  - Mean absolute difference.
+  - RMSE (Root Mean Square Error).
+- Explanatory help adapted to the selected operator family.
+- Detailed explanations of the three-digit laboratory codes.
+- Support for five-digit asymmetric operator codes, with explanations displayed before code entry.
+- Symmetry is treated as a diagnostic property rather than a validity requirement for asymmetric operators.
+
+The laboratory is independent of the regular aggregation workflow. It provides an experimental environment for analysing operators without modifying the plugin's standard aggregation engine.
 
 ### Raster
 - Fuzzy transformation of single-band rasters.

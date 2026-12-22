@@ -7,7 +7,7 @@ import math
 from qgis.PyQt import uic
 from qgis.PyQt.QtCore import Qt, QPointF
 from qgis.PyQt.QtGui import QColor, QPainter, QPen, QPolygonF
-from qgis.PyQt.QtWidgets import QDialog, QTableWidgetItem, QWidget, QVBoxLayout, QTabWidget, QHBoxLayout, QLabel, QComboBox, QScrollArea, QSizePolicy
+from qgis.PyQt.QtWidgets import QDialog, QTableWidgetItem, QWidget, QVBoxLayout, QTabWidget, QHBoxLayout, QLabel, QComboBox, QScrollArea, QSizePolicy, QPushButton, QInputDialog
 from qgis.PyQt.QtGui import QGuiApplication
 
 from . import fuzzy_functions
@@ -361,6 +361,15 @@ class FuzzyLabDialog(QDialog, FORM_CLASS):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setupUi(self)
+        # Texte d'aide d'origine pour les opérateurs à trois chiffres.
+        self._operator_help_default = self.labelOperatorHelp.text()
+
+        # Ajout ciblé du sélecteur d'opérateurs asymétriques : le fichier UI
+        # reste compatible avec les versions précédentes du dialogue.
+        self.buttonAddAsymmetric = QPushButton(self.tr("Tester un code asymétrique à 5 chiffres"), self.groupParameters)
+        self.formLayout.addRow(self.buttonAddAsymmetric)
+        self.buttonAddAsymmetric.clicked.connect(self._prompt_asymmetric_code)
+        self.asymmetric_functions = {}
 
         # V5.3 : la zone centrale défile si son contenu dépasse la hauteur
         # disponible. Le pied de fenêtre et le bouton Fermer restent visibles.
@@ -543,6 +552,9 @@ class FuzzyLabDialog(QDialog, FORM_CLASS):
             key = f"triangulated_{code}"
             self.comboOperator.addItem(self.operator_labels[key], key)
 
+        self.comboOperator.insertSeparator(self.comboOperator.count())
+        self.comboOperator.addItem(self.tr("— Fonctions asymétriques —"), None)
+
         # Par défaut, le laboratoire démarre sur la fonction améliorée 210_new.
         default_operator_index = self.comboOperator.findData("new_210")
         if default_operator_index >= 0:
@@ -569,6 +581,9 @@ class FuzzyLabDialog(QDialog, FORM_CLASS):
                 key = f"triangulated_{code}"
                 combo.addItem(self.comparison_labels[key], key)
 
+            combo.insertSeparator(combo.count())
+            combo.addItem(self.tr("— Fonctions asymétriques —"), None)
+
         self.comboCompareA.setCurrentIndex(
             max(0, self.comboCompareA.findData("new_210"))
         )
@@ -581,6 +596,7 @@ class FuzzyLabDialog(QDialog, FORM_CLASS):
         self.buttonCalculate.clicked.connect(self.calculate)
         self.buttonReset.clicked.connect(self.reset_values)
         self.comboOperator.currentIndexChanged.connect(self._on_operator_changed)
+        self._update_operator_help()
         self._update_formula_label()
         self.labelResult.setText("—")
         self.labelStatus.setText(self.tr("Saisir A et B, puis cliquer sur Calculer."))
@@ -779,16 +795,128 @@ class FuzzyLabDialog(QDialog, FORM_CLASS):
                 f"<div style='font-size:12pt; margin-top:4px'>{expression}</div>"
                 f"{detail}"
             )
+        elif key.startswith("asymmetric_"):
+            code = key[len("asymmetric_"):]
+            expression = (
+                "F(A,B) = λ<sub>1</sub>f(P<sub>1</sub>) + "
+                "λ<sub>2</sub>f(P<sub>2</sub>) + λ<sub>3</sub>f(P<sub>3</sub>)"
+            )
+            digit_values = {"0": "1.00", "1": "0.75", "2": "0.50", "3": "0.25", "4": "0.00"}
+            anchors = [
+                self.tr("F(0,1) = {0}").format(digit_values[code[0]]),
+                self.tr("F(0.5,0.5) = {0}").format(digit_values[code[1]]),
+                self.tr("F(0.5,1) = {0}").format(digit_values[code[2]]),
+                self.tr("F(1,0) = {0}").format(digit_values[code[3]]),
+                self.tr("F(1,0.5) = {0}").format(digit_values[code[4]]),
+            ]
+            detail = (
+                self.tr("Interpolation barycentrique sur une triangulation de Delaunay.")
+                + "<br/>" + " ; ".join(anchors)
+            )
+            html = (
+                f"<div><b>{self.tr('Opérateur asymétrique')} {code}</b></div>"
+                f"<div style='font-size:12pt; margin-top:4px'>{expression}</div>"
+                f"<div style='font-size:9pt; color:#555; margin-top:4px'>{detail}</div>"
+            )
         else:
             html = "<i>" + self.tr("Opérateur non identifié.") + "</i>"
 
         self.labelFormula.setText(html)
 
+    def _prompt_asymmetric_code(self):
+        """Affiche d'abord l'aide à cinq chiffres, puis demande le code."""
+        # L'utilisateur doit connaître la signification du code avant de le saisir.
+        # Le sélecteur principal contient encore un opérateur à trois chiffres :
+        # on force donc temporairement l'aide asymétrique avant d'ouvrir la boîte.
+        self._update_operator_help(force_asymmetric=True)
+        self.labelOperatorHelp.repaint()
+
+        code, accepted = QInputDialog.getText(
+            self, self.tr("Ajouter un opérateur asymétrique"),
+            self.tr("Code asymétrique à cinq chiffres (0 à 4) :")
+        )
+        if not accepted:
+            # En cas d'annulation, rétablir l'aide correspondant à l'opérateur
+            # qui reste sélectionné dans le laboratoire.
+            self._update_operator_help()
+            return
+        code = str(code).strip()
+        if len(code) != 5 or not code.isdigit() or any(c not in "01234" for c in code):
+            self.labelStatus.setText(self.tr("Code invalide : saisir exactement cinq chiffres compris entre 0 et 4."))
+            return
+        try:
+            # Le format à cinq chiffres décrit toujours les cinq ancres.
+            # Certains codes peuvent être symétriques ; on les accepte aussi,
+            # car le laboratoire doit permettre de tester le code exact saisi.
+            func, params = fuzzy_functions.generate_asymmetric_function(code)
+            if not callable(func):
+                raise ValueError(self.tr("Le générateur n'a pas retourné de fonction valide."))
+            # Test ponctuel : s'assurer que la fonction répond dans le domaine.
+            test_value = float(func(0.25, 0.75))
+            if not math.isfinite(test_value) or not (-1e-10 <= test_value <= 1.0 + 1e-10):
+                raise ValueError(self.tr("La fonction retourne une valeur hors des bornes [0,1]."))
+        except Exception as exc:
+            self.labelStatus.setText(self.tr("Code asymétrique refusé : {0}").format(exc))
+            return
+
+        key = f"asymmetric_{code}"
+        label = self.tr("{0} — Fonction triangulée à cinq chiffres").format(code)
+        self.asymmetric_functions[key] = func
+        self.comparison_functions[key] = func
+        self.comparison_labels[key] = label
+        self.operator_functions[key] = func
+        self.operator_labels[key] = label
+
+        for combo in (self.comboOperator, self.comboCompareA, self.comboCompareB):
+            if combo.findData(key) < 0:
+                combo.addItem(label, key)
+
+        self.comboOperator.setCurrentIndex(self.comboOperator.findData(key))
+        self.labelStatus.setText(
+            self.tr("Opérateur asymétrique {0} ajouté. {1} triangle(s) ; monotonie validée.").format(
+                code, params.get("triangles", "?")
+            )
+        )
+        self.calculate()
+        self.update_comparison()
+
+    def _update_operator_help(self, force_asymmetric=False):
+        """Adapte le panneau d'aide au format du code sélectionné."""
+        key = str(self.comboOperator.currentData() or "")
+        if force_asymmetric or key.startswith("asymmetric_"):
+            self.labelOperatorHelp.setText(
+                "<b>Valeur représentée par chaque chiffre :</b><br/>"
+                "0 = 1,00&nbsp;&nbsp; 1 = 0,75&nbsp;&nbsp; 2 = 0,50&nbsp;&nbsp; "
+                "3 = 0,25&nbsp;&nbsp; 4 = 0,00"
+                "<br/><br/>"
+                "<b>Les cinq positions du code correspondent aux points de référence :</b><br/>"
+                "1er chiffre : F(0, 1).<br/>"
+                "2e chiffre : F(0,5, 0,5).<br/>"
+                "3e chiffre : F(0,5, 1).<br/>"
+                "4e chiffre : F(1, 0).<br/>"
+                "5e chiffre : F(1, 0,5)."
+                "<br/><br/>"
+                "<b>Attention :</b> ces points ne sont pas tous associés à leur point "
+                "symétrique. Le résultat peut donc dépendre de l'ordre des entrées : "
+                "F(A,B) peut être différent de F(B,A). La symétrie est mesurée par "
+                "le diagnostic, mais elle n'est pas exigée."
+                "<br/><br/>"
+                "<b>Construction :</b> la fonction est obtenue par interpolation "
+                "barycentrique sur une triangulation de Delaunay. Les contrôles "
+                "numériques vérifient notamment les bornes [0,1] et la monotonie."
+                "<br/><br/>"
+                "Les codes sont des identifiants techniques, pas un classement "
+                "des opérateurs."
+            )
+        else:
+            self.labelOperatorHelp.setText(self._operator_help_default)
+
     def _on_operator_changed(self, *_args):
         """
-        Actualise immédiatement la formule et les diagnostics lorsque
-        l'utilisateur change d'opérateur, sans recalculer le résultat A/B.
+        Actualise l'aide, la formule et les diagnostics lorsque l'utilisateur
+        change d'opérateur, sans recalculer le résultat A/B.
         """
+        self._update_operator_help()
         self._update_formula_label()
 
         code = self.comboOperator.currentData()
@@ -934,9 +1062,18 @@ class FuzzyLabDialog(QDialog, FORM_CLASS):
             self.tr("Écart maximal entre voisins : {0:.6g} (pas de grille = 0,025)").format(max_neighbor_jump)
         )
 
+        selected_key = str(self.comboOperator.currentData() or "")
+        is_asymmetric = False
+        if selected_key.startswith("asymmetric_"):
+            selected_code = selected_key[len("asymmetric_"):]
+            is_asymmetric = not fuzzy_functions.is_symmetric_aggregation_code(selected_code)
+        symmetry_row = (
+            self.tr("Symétrie"), self.tr("Non requise") if is_asymmetric else status(symmetry_failures == 0),
+            self.tr("Diagnostic informatif" if is_asymmetric else "Comparaison numérique"), symmetry_text
+        )
+
         rows = [
-            (self.tr("Symétrie"), status(symmetry_failures == 0),
-             self.tr("Comparaison numérique"), symmetry_text),
+            symmetry_row,
             (self.tr("Bornes [0,1]"), status(out_of_bounds == 0),
              self.tr("Contrôle numérique"), bounds_text),
             (self.tr("Monotonie"), status(

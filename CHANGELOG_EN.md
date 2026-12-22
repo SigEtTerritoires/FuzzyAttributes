@@ -9,6 +9,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 ---
 ## [3.0.1] – To be released
 
+### Changed
+- Enhanced the aggregation laboratory with support for five-digit asymmetric operators.
+- Added dynamic updates to the explanatory panel according to the selected operator family.
+- Displayed explanations of asymmetric codes before opening the code input dialog.
+- Automatically restored the previous explanation when asymmetric code entry is cancelled.
+
+## [3.0.1] – 2026-12-22
+
 This version harmonizes the functions used by vector and raster aggregation.
 
 ### Changed
@@ -17,7 +25,7 @@ This version harmonizes the functions used by vector and raster aggregation.
 - Retained the raster dialog with its five questions and five-digit operator coding.
 - Preserved the existing raster mechanisms for handling dimensions, extents, alignment, and resampling.
 
-## [3.0.0] – 2026-12-22
+## [3.0.0] – 2026-12-22 
 
 This release brings a major evolution of the **Fuzzy Aggregation** module: a review of the historical functions, new variants, Delaunay triangulation, stronger mathematical validation, and a dedicated analysis and comparison laboratory.
 

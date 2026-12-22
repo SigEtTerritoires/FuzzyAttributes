@@ -7,7 +7,15 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
 ## [Unreleased]
 
 ---
-## [3.0.1] – À publier
+## [3.0.2] – À publier
+
+### Modifié
+- Amélioration du laboratoire des agrégateurs avec la prise en charge des opérateurs asymétriques à cinq chiffres.
+- Adaptation dynamique du panneau explicatif selon la famille d'opérateurs sélectionnée.
+- Affichage des explications relatives aux codes asymétriques avant l'ouverture de la fenêtre de saisie du code.
+- Restauration automatique de l'explication initiale lorsque la saisie d'un code asymétrique est annulée.
+
+## [3.0.1] – 2026-12-22
 
 Cette version harmonise les fonctions utilisées par les agrégations vectorielles et raster.
 

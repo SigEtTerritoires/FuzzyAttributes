@@ -1167,19 +1167,19 @@ Los operadores son simétricos: intercambiar A y B no cambia el resultado. Los c
     </message>
     <message>
         <location filename="../fuzzy_lab_dialog.ui" line="79"/>
-        <location filename="../fuzzy_lab_dialog.py" line="964"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1101"/>
         <source>Propriété</source>
         <translation>Propiedad</translation>
     </message>
     <message>
         <location filename="../fuzzy_lab_dialog.ui" line="79"/>
-        <location filename="../fuzzy_lab_dialog.py" line="964"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1101"/>
         <source>Résultat</source>
         <translation>Resultado</translation>
     </message>
     <message>
         <location filename="../fuzzy_lab_dialog.ui" line="79"/>
-        <location filename="../fuzzy_lab_dialog.py" line="964"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1101"/>
         <source>Méthode</source>
         <translation>Método</translation>
     </message>
@@ -1194,386 +1194,481 @@ Los operadores son simétricos: intercambiar A y B no cambia el resultado. Los c
         <translation>Las pruebas de simetría, límites y monotonía son numéricas. La continuidad requiere una demostración analítica.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="429"/>
+        <location filename="../fuzzy_lab_dialog.py" line="369"/>
+        <source>Tester un code asymétrique à 5 chiffres</source>
+        <translation>Probar un código asimétrico de 5 cifras</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="438"/>
         <source>Surface 3D</source>
         <translation>Superficie 3D</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="430"/>
+        <location filename="../fuzzy_lab_dialog.py" line="439"/>
         <source>Carte 2D</source>
         <translation>Mapa 2D</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="437"/>
+        <location filename="../fuzzy_lab_dialog.py" line="446"/>
         <source>Agrégateur A :</source>
         <translation>Agregador A:</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="439"/>
+        <location filename="../fuzzy_lab_dialog.py" line="448"/>
         <source>Agrégateur B :</source>
         <translation>Agregador B:</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="450"/>
+        <location filename="../fuzzy_lab_dialog.py" line="459"/>
         <source>Agrégateur A — 210_new</source>
         <translation>Agregador A — 210_new</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="451"/>
+        <location filename="../fuzzy_lab_dialog.py" line="460"/>
         <source>Agrégateur B — 210</source>
         <translation>Agregador B — 210</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="501"/>
+        <location filename="../fuzzy_lab_dialog.py" line="510"/>
         <source>Écarts calculés sur une grille 41 × 41.</source>
         <translation>Diferencias calculadas en una cuadrícula de 41 × 41.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="513"/>
+        <location filename="../fuzzy_lab_dialog.py" line="522"/>
         <source>Comparaison</source>
         <translation>Comparación</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="517"/>
+        <location filename="../fuzzy_lab_dialog.py" line="526"/>
         <source>Laboratoire des agrégateurs — FuzzyAttributes</source>
         <translation>Laboratorio de agregadores — FuzzyAttributes</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="529"/>
-        <location filename="../fuzzy_lab_dialog.py" line="555"/>
+        <location filename="../fuzzy_lab_dialog.py" line="538"/>
+        <location filename="../fuzzy_lab_dialog.py" line="567"/>
         <source>— Fonctions historiques —</source>
         <translation>— Funciones históricas —</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="535"/>
-        <location filename="../fuzzy_lab_dialog.py" line="561"/>
+        <location filename="../fuzzy_lab_dialog.py" line="544"/>
+        <location filename="../fuzzy_lab_dialog.py" line="573"/>
         <source>— Fonctions améliorées (_new) —</source>
         <translation>— Funciones mejoradas (_new) —</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="541"/>
-        <location filename="../fuzzy_lab_dialog.py" line="567"/>
+        <location filename="../fuzzy_lab_dialog.py" line="550"/>
+        <location filename="../fuzzy_lab_dialog.py" line="579"/>
         <source>— Fonctions triangulées —</source>
         <translation>— Funciones trianguladas —</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="586"/>
+        <location filename="../fuzzy_lab_dialog.py" line="556"/>
+        <location filename="../fuzzy_lab_dialog.py" line="585"/>
+        <source>— Fonctions asymétriques —</source>
+        <translation>— Funciones asimétricas —</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="602"/>
         <source>Saisir A et B, puis cliquer sur Calculer.</source>
         <translation>Introduzca A y B y, a continuación, haga clic en Calcular.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="623"/>
+        <location filename="../fuzzy_lab_dialog.py" line="639"/>
         <source>Le catalogue des fonctions _new doit contenir exactement : </source>
         <translation>El catálogo de funciones _new debe contener exactamente: </translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="639"/>
+        <location filename="../fuzzy_lab_dialog.py" line="655"/>
         <source>Codes _new absents du catalogue historique : </source>
         <translation>Códigos _new ausentes del catálogo histórico: </translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="648"/>
+        <location filename="../fuzzy_lab_dialog.py" line="664"/>
         <source>La triangulation du code {0} a échoué.</source>
         <translation>La triangulación del código {0} ha fallado.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="655"/>
+        <location filename="../fuzzy_lab_dialog.py" line="671"/>
         <source>Catalogue de comparaison incomplet : {0} fonctions historiques, {1} fonctions améliorées et {2} triangulées ({3} attendues).</source>
         <translation>Catálogo de comparación incompleto: {0} funciones históricas, {1} funciones mejoradas y {2} trianguladas ({3} esperadas).</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="668"/>
+        <location filename="../fuzzy_lab_dialog.py" line="684"/>
         <source>{0} — Fonction historique</source>
         <translation>{0} — Función histórica</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="672"/>
+        <location filename="../fuzzy_lab_dialog.py" line="688"/>
         <source>{0}_new — Fonction améliorée</source>
         <translation>{0}_new — Función mejorada</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="676"/>
+        <location filename="../fuzzy_lab_dialog.py" line="692"/>
         <source>{0}_tri — Interpolation triangulée</source>
         <translation>{0}_tri — Interpolación triangulada</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="693"/>
+        <location filename="../fuzzy_lab_dialog.py" line="709"/>
         <source>Sélectionner un opérateur.</source>
         <translation>Seleccione un operador.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="699"/>
+        <location filename="../fuzzy_lab_dialog.py" line="715"/>
         <source>Expression non documentée.</source>
         <translation>Expresión no documentada.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="702"/>
+        <location filename="../fuzzy_lab_dialog.py" line="718"/>
         <source>avec q = (1 − A)(1 − B).</source>
         <translation>con q = (1 − A)(1 − B).</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="703"/>
+        <location filename="../fuzzy_lab_dialog.py" line="719"/>
         <source>avec c = min(1, max(0, A + B − 0,5)) et q = (1 − A)(1 − B).</source>
         <translation>con c = min(1, max(0, A + B − 0,5)) y q = (1 − A)(1 − B).</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="704"/>
+        <location filename="../fuzzy_lab_dialog.py" line="720"/>
         <source>avec c = min(1, max(0, A + B − 0,5)).</source>
         <translation>con c = min(1, max(0, A + B − 0,5)).</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="705"/>
+        <location filename="../fuzzy_lab_dialog.py" line="721"/>
         <source>σ₀,₅ = 0,5 si A = 0 ou B = 0 ; sinon AB / (1 − A − B + 2AB), avec 0 si le dénominateur est nul.</source>
         <translation>σ₀,₅ = 0,5 si A = 0 o B = 0; en caso contrario AB / (1 − A − B + 2AB), y 0 si el denominador es cero.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="706"/>
+        <location filename="../fuzzy_lab_dialog.py" line="722"/>
         <source>avec q = (1 − A)(1 − B) et σ₀,₅ défini ci-dessous.</source>
         <translation>con q = (1 − A)(1 − B) y σ₀,₅ definido a continuación.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="707"/>
+        <location filename="../fuzzy_lab_dialog.py" line="723"/>
         <source>avec q = (1 − A)(1 − B) et σ₀,₅ défini comme pour l&apos;opérateur 220.</source>
         <translation>con q = (1 − A)(1 − B) y σ₀,₅ definido como para el operador 220.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="708"/>
+        <location filename="../fuzzy_lab_dialog.py" line="724"/>
         <source>avec q = (1 − A)(1 − B) et σ₀,₂₅ défini ci-dessous.</source>
         <translation>con q = (1 − A)(1 − B) y σ₀,₂₅ definido a continuación.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="709"/>
+        <location filename="../fuzzy_lab_dialog.py" line="725"/>
         <source>avec q = (1 − A)(1 − B) et σ₀,₂₅ défini comme pour l&apos;opérateur 320.</source>
         <translation>con q = (1 − A)(1 − B) y σ₀,₂₅ definido como para el operador 320.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="710"/>
+        <location filename="../fuzzy_lab_dialog.py" line="726"/>
         <source>σ₀,₂₅ = 0,25 si A = 0 ou B = 0 ; sinon AB / (1 − A − B + 2AB), avec 0 si le dénominateur est nul.</source>
         <translation>σ₀,₂₅ = 0,25 si A = 0 o B = 0; en caso contrario AB / (1 − A − B + 2AB), y 0 si el denominador es cero.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="711"/>
+        <location filename="../fuzzy_lab_dialog.py" line="727"/>
         <source>σ₀ = 0 si A = 0 ou B = 0 ; sinon AB / (1 − A − B + 2AB), avec 0 si le dénominateur est nul.</source>
         <translation>σ₀ = 0 si A = 0 o B = 0; en caso contrario AB / (1 − A − B + 2AB), y 0 si el denominador es cero.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="712"/>
+        <location filename="../fuzzy_lab_dialog.py" line="728"/>
         <source>avec q = (1 − A)(1 − B) et σ₀ défini comme pour l&apos;opérateur 420.</source>
         <translation>con q = (1 − A)(1 − B) y σ₀ definido como para el operador 420.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="734"/>
+        <location filename="../fuzzy_lab_dialog.py" line="750"/>
         <source>Fonction polynomiale symétrique, avec limitation du résultat à l&apos;intervalle [0,1].</source>
         <translation>Función polinómica simétrica, con el resultado limitado al intervalo [0,1].</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="744"/>
+        <location filename="../fuzzy_lab_dialog.py" line="760"/>
         <source>Interpolation bilinéaire sur la grille 41 × 41. α et β sont les positions relatives de (A,B) dans la cellule ; z00, z10, z01 et z11 sont les valeurs aux quatre sommets de cette cellule. Le résultat est limité à [0,1].</source>
         <translation>Interpolación bilineal en la cuadrícula de 41 × 41. α y β son las posiciones relativas de (A,B) dentro de la celda; z00, z10, z01 y z11 son los valores en sus cuatro vértices. El resultado se limita a [0,1].</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="760"/>
+        <location filename="../fuzzy_lab_dialog.py" line="776"/>
         <source>Dans le triangle de Delaunay contenant le point (A,B), les trois sommets sont P&lt;sub&gt;k&lt;/sub&gt; = (a&lt;sub&gt;k&lt;/sub&gt;, b&lt;sub&gt;k&lt;/sub&gt;). Les coefficients barycentriques vérifient λ&lt;sub&gt;1&lt;/sub&gt; + λ&lt;sub&gt;2&lt;/sub&gt; + λ&lt;sub&gt;3&lt;/sub&gt; = 1.</source>
         <translation>En el triángulo de Delaunay que contiene el punto (A,B), los tres vértices son P&lt;sub&gt;k&lt;/sub&gt; = (a&lt;sub&gt;k&lt;/sub&gt;, b&lt;sub&gt;k&lt;/sub&gt;). Los coeficientes baricéntricos cumplen λ&lt;sub&gt;1&lt;/sub&gt; + λ&lt;sub&gt;2&lt;/sub&gt; + λ&lt;sub&gt;3&lt;/sub&gt; = 1.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="762"/>
+        <location filename="../fuzzy_lab_dialog.py" line="778"/>
         <source>Calcul des coefficients :</source>
         <translation>Cálculo de los coeficientes:</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="775"/>
+        <location filename="../fuzzy_lab_dialog.py" line="791"/>
         <source>Le résultat est limité à [0,1].</source>
         <translation>El resultado se limita a [0,1].</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="783"/>
+        <location filename="../fuzzy_lab_dialog.py" line="806"/>
+        <source>F(0,1) = {0}</source>
+        <translation>F(0,1) = {0}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="807"/>
+        <source>F(0.5,0.5) = {0}</source>
+        <translation>F(0.5,0.5) = {0}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="808"/>
+        <source>F(0.5,1) = {0}</source>
+        <translation>F(0.5,1) = {0}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="809"/>
+        <source>F(1,0) = {0}</source>
+        <translation>F(1,0) = {0}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="810"/>
+        <source>F(1,0.5) = {0}</source>
+        <translation>F(1,0.5) = {0}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="814"/>
+        <source>Interpolation barycentrique sur une triangulation de Delaunay.</source>
+        <translation>Interpolación baricéntrica sobre una triangulación de Delaunay.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="822"/>
         <source>Opérateur non identifié.</source>
         <translation>Operador no identificado.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="806"/>
+        <location filename="../fuzzy_lab_dialog.py" line="835"/>
+        <source>Ajouter un opérateur asymétrique</source>
+        <translation>Añadir un operador asimétrico</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="837"/>
+        <source>Code asymétrique à cinq chiffres (0 à 4) :</source>
+        <translation>Código asimétrico de cinco cifras (de 0 a 4):</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="845"/>
+        <source>Code invalide : saisir exactement cinq chiffres compris entre 0 et 4.</source>
+        <translation>Código no válido: introduzca exactamente cinco cifras entre 0 y 4.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="853"/>
+        <source>Le générateur n&apos;a pas retourné de fonction valide.</source>
+        <translation>El generador no ha devuelto una función válida.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="857"/>
+        <source>La fonction retourne une valeur hors des bornes [0,1].</source>
+        <translation>La función devuelve un valor fuera del intervalo [0,1].</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="859"/>
+        <source>Code asymétrique refusé : {0}</source>
+        <translation>Código asimétrico rechazado: {0}</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="863"/>
+        <source>{0} — Fonction triangulée à cinq chiffres</source>
+        <translation>{0} — Función triangulada de cinco cifras</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="876"/>
+        <source>Opérateur asymétrique {0} ajouté. {1} triangle(s) ; monotonie validée.</source>
+        <translation>Operador asimétrico {0} añadido. {1} triángulo(s); monotonía validada.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="910"/>
+        <source>&lt;b&gt;Valeur représentée par chaque chiffre :&lt;/b&gt;&lt;br/&gt;0 = 1,00&amp;nbsp;&amp;nbsp; 1 = 0,75&amp;nbsp;&amp;nbsp; 2 = 0,50&amp;nbsp;&amp;nbsp; 3 = 0,25&amp;nbsp;&amp;nbsp; 4 = 0,00&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Les cinq positions du code correspondent aux points de référence :&lt;/b&gt;&lt;br/&gt;1er chiffre : F(0, 1).&lt;br/&gt;2e chiffre : F(0,5, 0,5).&lt;br/&gt;3e chiffre : F(0,5, 1).&lt;br/&gt;4e chiffre : F(1, 0).&lt;br/&gt;5e chiffre : F(1, 0,5).&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Attention :&lt;/b&gt; ces points ne sont pas tous associés à leur point symétrique. Le résultat peut donc dépendre de l&apos;ordre des entrées : F(A,B) peut être différent de F(B,A). La symétrie est mesurée par le diagnostic, mais elle n&apos;est pas exigée.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Construction :&lt;/b&gt; la fonction est obtenue par interpolation barycentrique sur une triangulation de Delaunay. Les contrôles numériques vérifient notamment les bornes [0,1] et la monotonie.&lt;br/&gt;&lt;br/&gt;Les codes sont des identifiants techniques, pas un classement des opérateurs.</source>
+        <translation>&lt;b&gt;Valor representado por cada cifra:&lt;/b&gt;&lt;br/&gt;0 = 1,00&amp;nbsp;&amp;nbsp; 1 = 0,75&amp;nbsp;&amp;nbsp; 2 = 0,50&amp;nbsp;&amp;nbsp; 3 = 0,25&amp;nbsp;&amp;nbsp; 4 = 0,00&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Las cinco posiciones del código corresponden a los puntos de referencia:&lt;/b&gt;&lt;br/&gt;1.ª cifra: F(0, 1).&lt;br/&gt;2.ª cifra: F(0,5, 0,5).&lt;br/&gt;3.ª cifra: F(0,5, 1).&lt;br/&gt;4.ª cifra: F(1, 0).&lt;br/&gt;5.ª cifra: F(1, 0,5).&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Atención:&lt;/b&gt; estos puntos no están todos asociados con su punto simétrico. Por tanto, el resultado puede depender del orden de las entradas: F(A,B) puede ser diferente de F(B,A). La simetría se evalúa mediante el diagnóstico, pero no es obligatoria.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Construcción:&lt;/b&gt; la función se obtiene mediante interpolación baricéntrica sobre una triangulación de Delaunay. Los controles numéricos verifican, entre otros aspectos, los límites [0,1] y la monotonía.&lt;br/&gt;&lt;br/&gt;Los códigos son identificadores técnicos, no una clasificación de los operadores.</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="934"/>
         <source>Diagnostic impossible pour {0} : {1}</source>
         <translation>No se pueden realizar diagnósticos para {0}: {1}</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="813"/>
+        <location filename="../fuzzy_lab_dialog.py" line="941"/>
         <source>Opérateur inconnu : {0}</source>
         <translation>Operador desconocido: {0}</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="826"/>
+        <location filename="../fuzzy_lab_dialog.py" line="954"/>
         <source>Calcul effectué : A = {0:.4f} ; B = {1:.4f}</source>
         <translation>Cálculo realizado: A = {0:.4f}; B = {1:.4f}</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="829"/>
+        <location filename="../fuzzy_lab_dialog.py" line="957"/>
         <source>Erreur</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="862"/>
+        <location filename="../fuzzy_lab_dialog.py" line="990"/>
         <source>résultat non fini</source>
         <translation>resultado no finito</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="865"/>
+        <location filename="../fuzzy_lab_dialog.py" line="993"/>
         <source>({0:.3f}, {1:.3f}) : {2}</source>
         <translation>({0:.3f}, {1:.3f}): {2}</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="917"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1045"/>
         <source>Incomplet</source>
         <translation>Incompleto</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="917"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1045"/>
         <source>Oui</source>
         <translation>Sí</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="919"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1047"/>
         <source>Non</source>
         <translation>No</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="920"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1048"/>
         <source>min={0:.6g} ; max={1:.6g}</source>
         <translation>mín={0:.6g}; máx={1:.6g}</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="924"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1052"/>
         <source>Aucune valeur exploitable</source>
         <translation>Ningún valor utilizable</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="925"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1053"/>
         <source>{0} écart(s) ; erreur max {1:.3g}</source>
         <translation>{0} diferencia(s); error máx. {1:.3g}</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="928"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1056"/>
         <source>{0} valeur(s) hors [0,1] ; {1}</source>
         <translation>{0} valor(es) fuera de [0,1]; {1}</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="931"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1059"/>
         <source>A : {0} baisse(s) ; B : {1} baisse(s)</source>
         <translation>A: {0} descenso(s); B: {1} descenso(s)</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="934"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1062"/>
         <source>Écart maximal entre voisins : {0:.6g} (pas de grille = 0,025)</source>
         <translation>Diferencia máxima entre vecinos: {0:.6g} (paso de cuadrícula = 0,025)</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="938"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1071"/>
         <source>Symétrie</source>
         <translation>Simetría</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="939"/>
-        <source>Comparaison numérique</source>
-        <translation>Comparación numérica</translation>
+        <location filename="../fuzzy_lab_dialog.py" line="1071"/>
+        <source>Non requise</source>
+        <translation>No requerida</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="940"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1072"/>
+        <source>Diagnostic informatif</source>
+        <translation>Diagnóstico informativo</translation>
+    </message>
+    <message>
+        <source>Comparaison numérique</source>
+        <translation type="vanished">Comparación numérica</translation>
+    </message>
+    <message>
+        <location filename="../fuzzy_lab_dialog.py" line="1077"/>
         <source>Bornes [0,1]</source>
         <translation>Límites [0,1]</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="941"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1078"/>
         <source>Contrôle numérique</source>
         <translation>Control numérico</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="942"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1079"/>
         <source>Monotonie</source>
         <translation>Monotonía</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="944"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1081"/>
         <source>Grille 41 × 41</source>
         <translation>Cuadrícula 41 × 41</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="945"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1082"/>
         <source>Continuité</source>
         <translation>Continuidad</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="945"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1082"/>
         <source>Non certifiée</source>
         <translation>No certificada</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="945"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1082"/>
         <source>Diagnostic numérique</source>
         <translation>Diagnóstico numérico</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="947"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1084"/>
         <source>Couverture du test</source>
         <translation>Cobertura de la prueba</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="949"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1086"/>
         <source>Grille régulière</source>
         <translation>Cuadrícula regular</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="950"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1087"/>
         <source>Évaluation complète</source>
         <translation>Evaluación completa</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="951"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1088"/>
         <source>{0} point(s) en erreur</source>
         <translation>{0} punto(s) con error</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="957"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1094"/>
         <source>Erreurs de calcul</source>
         <translation>Errores de cálculo</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="958"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1095"/>
         <source>Évaluation de la fonction</source>
         <translation>Evaluación de la función</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="965"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1102"/>
         <source>Détail</source>
         <translation>Detalle</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="992"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1129"/>
         <source>Agrégateur A — {0}</source>
         <translation>Agregador A — {0}</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="993"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1130"/>
         <source>Agrégateur B — {0}</source>
         <translation>Agregador B — {0}</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="1012"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1149"/>
         <source>Écart absolu maximal</source>
         <translatorcomment>Diferencia absoluta máxima</translatorcomment>
         <translation>Diferencia absoluta máxima</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="1014"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1151"/>
         <source>Écart absolu moyen</source>
         <translation>Diferencia absoluta media</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="1029"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1166"/>
         <source>{0} comparé à {1} — grille de 41 × 41 points.</source>
         <translation>{0} comparado con {1} — cuadrícula de 41 × 41 puntos.</translation>
     </message>
     <message>
-        <location filename="../fuzzy_lab_dialog.py" line="1032"/>
+        <location filename="../fuzzy_lab_dialog.py" line="1169"/>
         <source>Comparaison impossible : {0}</source>
         <translation>Comparación imposible: {0}</translation>
     </message>
@@ -2088,32 +2183,32 @@ Seleccione el campo correcto u otro archivo.</translation>
         <translation>Método de remuestreo:</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="79"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="92"/>
         <source>Définir la fonction d&apos;agrégation...</source>
         <translation>Definir la función de agregación...</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="80"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="93"/>
         <source>Aucune fonction définie</source>
         <translation>Sin función definida</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="98"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="111"/>
         <source>Aide</source>
         <translation>Ayuda</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="105"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="118"/>
         <source>Annuler</source>
         <translation>Anular</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="121"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="134"/>
         <source>Aide - Agrégation raster</source>
         <translation>Ayuda - Agregación ráster</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="130"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="143"/>
         <source>Ce module permet d&apos;agréger deux rasters avec une fonction floue.
 
 Étapes :
@@ -2138,27 +2233,27 @@ Pasos:
 El resultado es una raster GeoTIFF guardada en la carpeta seleccionada.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="134"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="147"/>
         <source>Choisir dossier de sortie</source>
         <translation>Seleccionar carpeta de salida</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="191"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="196"/>
         <source>Fonction manquante</source>
         <translation>Función faltante</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="193"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="198"/>
         <source>Veuillez définir une fonction d’agrégation avant de continuer.</source>
         <translation>Defina una función de agregación antes de continuar.</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="201"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="206"/>
         <source>Vérification de la combinaison</source>
         <translation>Verificación de la combinación</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="202"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="207"/>
         <source>La combinaison semble incohérente :
 
 {details}
@@ -2171,12 +2266,12 @@ Voulez-vous continuer ?</source>
 ¿Desea continuar?</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="216"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="224"/>
         <source>Erreur</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="218"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="226"/>
         <source>Impossible de construire la fonction d’agrégation.
 
 {e}</source>
@@ -2206,6 +2301,26 @@ Voulez-vous continuer ?</comment>
 
 {e}</comment>
         <translation type="vanished">Error</translation>
+    </message>
+    <message>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="79"/>
+        <source>Méthode d’agrégation</source>
+        <translation>Método de agregación</translation>
+    </message>
+    <message>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="81"/>
+        <source>Fonctions historiques</source>
+        <translation>Funciones históricas</translation>
+    </message>
+    <message>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="83"/>
+        <source>Triangulation / fonctions améliorées</source>
+        <translation>Triangulación / funciones mejoradas</translation>
+    </message>
+    <message>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="190"/>
+        <source>Code sélectionné : {0}</source>
+        <translation>Código seleccionado: {0}</translation>
     </message>
 </context>
 <context>
@@ -2276,12 +2391,12 @@ Voulez-vous continuer ?</comment>
 <context>
     <name>self.self</name>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="253"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="261"/>
         <source>Règle 1 violée : R3 (A=0,5 ; B=1) doit être &gt;= max(R1, R2).</source>
         <translation>Regla 1 infringida: R3 (A=0,5; B=1) debe ser &gt;= max(R1, R2).</translation>
     </message>
     <message>
-        <location filename="../fuzzyaggregation_raster_dialog.py" line="257"/>
+        <location filename="../fuzzyaggregation_raster_dialog.py" line="265"/>
         <source>Règle 2 violée : R3 (A=0,5 ; B=1) doit être &gt;= 0,5.</source>
         <translation>Regla 2 infringida: R3 (A=0,5; B=1) debe ser &gt;= 0,5.</translation>
     </message>

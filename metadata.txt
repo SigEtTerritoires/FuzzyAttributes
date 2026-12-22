@@ -20,6 +20,12 @@ translate=true
 experimental=False
 
 changelog=
+    [3.0.2] -2026-12-22
+    - Amélioration du laboratoire des agrégateurs avec la prise en charge des opérateurs asymétriques à cinq chiffres.
+    - Adaptation dynamique du panneau explicatif selon la famille d'opérateurs sélectionnée.
+    - Affichage des explications relatives aux codes asymétriques avant l'ouverture de la fenêtre de saisie du code.
+    - Restauration automatique de l'explication initiale lorsque la saisie d'un code asymétrique est annulée.
+
     [3.0.1] - 2026-12-22
     - Harmonisation des familles de fonctions entre agrégation vectorielle et raster.
     - Agrégation raster : conservation des cinq questions et du codage à cinq chiffres ; tests de concordance raster/fonction Python concluants sur les opérateurs échantillonnés.
